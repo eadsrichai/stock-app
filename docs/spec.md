@@ -95,46 +95,46 @@ enum TransactionType {
 - **Delete**: ลบสินค้า
 
 **Acceptance Criteria**
-- [ ] SKU ต้องไม่ซ้ำ — ถ้าซ้ำแสดง error ภาษาไทย ไม่บันทึก
-- [ ] ฟิลด์บังคับ (sku, name) ว่างไม่ได้ — validate ทั้ง client + server
-- [ ] `quantity` เริ่มต้น = 0 เมื่อสร้างสินค้าใหม่ (ปรับผ่าน Stock In เท่านั้น)
-- [ ] ตารางแสดง badge "ใกล้หมด" เมื่อ `quantity ≤ reorderPoint`
-- [ ] ค้นหาด้วยชื่อ/SKU และกรองหมวดหมู่ทำงานถูกต้อง
+- [x] SKU ต้องไม่ซ้ำ — ถ้าซ้ำแสดง error ภาษาไทย ไม่บันทึก
+- [x] ฟิลด์บังคับ (sku, name) ว่างไม่ได้ — validate ทั้ง client + server
+- [x] `quantity` เริ่มต้น = 0 เมื่อสร้างสินค้าใหม่ (ปรับผ่าน Stock In เท่านั้น)
+- [x] ตารางแสดง badge "ใกล้หมด" เมื่อ `quantity ≤ reorderPoint`
+- [x] ค้นหาด้วยชื่อ/SKU และกรองหมวดหมู่ทำงานถูกต้อง
 
 ### F2 — รับสินค้าเข้าคลัง (Stock In)
 - เลือกสินค้า + ระบุจำนวน + หมายเหตุ → เพิ่มจำนวนคงเหลือ
 
 **Acceptance Criteria**
-- [ ] `quantity` > 0 เท่านั้น
-- [ ] บันทึกเสร็จ → `Product.quantity` เพิ่มตามจำนวน และสร้าง `StockTransaction{type: IN}`
-- [ ] อัปเดตยอดและสร้าง transaction อยู่ใน `prisma.$transaction` เดียวกัน
-- [ ] แสดง toast ยืนยันผลภาษาไทย
+- [x] `quantity` > 0 เท่านั้น
+- [x] บันทึกเสร็จ → `Product.quantity` เพิ่มตามจำนวน และสร้าง `StockTransaction{type: IN}`
+- [x] อัปเดตยอดและสร้าง transaction อยู่ใน `prisma.$transaction` เดียวกัน
+- [x] แสดง toast ยืนยันผลภาษาไทย
 
 ### F3 — เบิกจ่ายสินค้า (Stock Out) + กันเบิกเกิน
 - เลือกสินค้า + ระบุจำนวน + หมายเหตุ → ลดจำนวนคงเหลือ
 
 **Acceptance Criteria**
-- [ ] `quantity` > 0 เท่านั้น
-- [ ] **กันเบิกเกิน**: ถ้าจำนวนที่เบิก > จำนวนคงเหลือ → ปฏิเสธ + error ภาษาไทย ("จำนวนคงเหลือไม่เพียงพอ")
-- [ ] เช็กยอด + ตัดยอด + สร้าง transaction ภายใน `prisma.$transaction` เดียวกัน (กัน race condition)
-- [ ] เบิกพอดี/น้อยกว่า → `Product.quantity` ลดถูกต้อง สร้าง `StockTransaction{type: OUT}`
+- [x] `quantity` > 0 เท่านั้น
+- [x] **กันเบิกเกิน**: ถ้าจำนวนที่เบิก > จำนวนคงเหลือ → ปฏิเสธ + error ภาษาไทย ("จำนวนคงเหลือไม่เพียงพอ")
+- [x] เช็กยอด + ตัดยอด + สร้าง transaction ภายใน `prisma.$transaction` เดียวกัน (กัน race condition)
+- [x] เบิกพอดี/น้อยกว่า → `Product.quantity` ลดถูกต้อง สร้าง `StockTransaction{type: OUT}`
 
 ### F4 — Dashboard + แจ้งเตือนสินค้าใกล้หมด
 - การ์ดสรุป + รายการใกล้หมด + ความเคลื่อนไหวล่าสุด
 
 **Acceptance Criteria**
-- [ ] การ์ดสรุป: จำนวน SKU ทั้งหมด, มูลค่าสต็อกรวม (Σ quantity × price), จำนวนรายการใกล้หมด
-- [ ] รายการใกล้หมด: แสดงสินค้าที่ `quantity ≤ reorderPoint`
-- [ ] ความเคลื่อนไหวล่าสุด: Stock In/Out ล่าสุด ~10 รายการ (เรียงใหม่→เก่า)
-- [ ] ตัวเลขทุกการ์ดถูกต้องตรงกับข้อมูลจริงใน DB
+- [x] การ์ดสรุป: จำนวน SKU ทั้งหมด, มูลค่าสต็อกรวม (Σ quantity × price), จำนวนรายการใกล้หมด
+- [x] รายการใกล้หมด: แสดงสินค้าที่ `quantity ≤ reorderPoint`
+- [x] ความเคลื่อนไหวล่าสุด: Stock In/Out ล่าสุด ~10 รายการ (เรียงใหม่→เก่า)
+- [x] ตัวเลขทุกการ์ดถูกต้องตรงกับข้อมูลจริงใน DB
 
 ### F5 — ประวัติการเคลื่อนไหว (History)
 - ตารางรายการเคลื่อนไหวทั้งหมด + ตัวกรอง
 
 **Acceptance Criteria**
-- [ ] แสดงทุก transaction เรียงใหม่→เก่า
-- [ ] กรองตาม: สินค้า, ประเภท (IN/OUT), ช่วงวันที่
-- [ ] แต่ละแถวแสดง: วันที่, สินค้า, ประเภท, จำนวน, หมายเหตุ
+- [x] แสดงทุก transaction เรียงใหม่→เก่า
+- [x] กรองตาม: สินค้า, ประเภท (IN/OUT), ช่วงวันที่
+- [x] แต่ละแถวแสดง: วันที่, สินค้า, ประเภท, จำนวน, หมายเหตุ
 
 ---
 
@@ -155,14 +155,14 @@ enum TransactionType {
 ### Phase 2 — Core Features (วันที่ 2)
 พัฒนาฟีเจอร์หลักให้ครบตาม acceptance criteria
 
-- [ ] Layout + sidebar navigation ภาษาไทย
-- [ ] CRUD สินค้าครบวงจร (Create / Read / Update / Delete) + ค้นหา + กรองหมวดหมู่
-- [ ] Server Action `stockIn` — เพิ่มยอด + สร้าง transaction ใน `$transaction`
-- [ ] Server Action `stockOut` — กันเบิกเกินด้วย `prisma.$transaction`
-- [ ] หน้า Stock In / Stock Out (ฟอร์ม + validation + toast)
-- [ ] Dashboard: การ์ดสรุป + รายการใกล้หมด + ความเคลื่อนไหวล่าสุด
-- [ ] หน้า History + ตัวกรอง (สินค้า / ประเภท / ช่วงวันที่)
-- [ ] Custom Slash Commands สำหรับงานที่ทำบ่อย (เช่น `/add-product`, `/stock-report`, `/db-reset`)
+- [x] Layout + sidebar navigation ภาษาไทย
+- [x] CRUD สินค้าครบวงจร (Create / Read / Update / Delete) + ค้นหา + กรองหมวดหมู่
+- [x] Server Action `stockIn` — เพิ่มยอด + สร้าง transaction ใน `$transaction`
+- [x] Server Action `stockOut` — กันเบิกเกินด้วย `prisma.$transaction`
+- [x] หน้า Stock In / Stock Out (ฟอร์ม + validation + toast)
+- [x] Dashboard: การ์ดสรุป + รายการใกล้หมด + ความเคลื่อนไหวล่าสุด
+- [x] หน้า History + ตัวกรอง (สินค้า / ประเภท / ช่วงวันที่)
+- [x] Custom Slash Commands สำหรับงานที่ทำบ่อย (เช่น `/add-product`, `/stock-report`, `/db-reset`)
 
 ### Phase 3 — Agentic Quality (วันที่ 3)
 ยกระดับคุณภาพด้วยเครื่องมือ agentic

@@ -41,18 +41,32 @@ pnpm dlx shadcn@latest add <ชื่อ component>
 ## Project Structure
 
 ```
-app/                      # App Router (page.tsx, layout.tsx, globals.css)
-components/ui/            # shadcn components (button.tsx, ...)
+app/                      # App Router (page.tsx = Dashboard)
+  products/               # F1 จัดการสินค้า (CRUD + ค้นหา/กรอง)
+  stock-in/                # F2 รับสินค้าเข้า
+  stock-out/               # F3 เบิกจ่ายสินค้า
+  history/                 # F5 ประวัติการเคลื่อนไหว
+components/
+  ui/                     # shadcn components (button.tsx, ...)
+  layout/                 # AppShell (sidebar + topbar ภาษาไทย, มี mobile nav)
+  products/               # ฟอร์ม/ปุ่ม/badge เฉพาะหน้าสินค้า
+  stock/                  # ฟอร์ม Stock In / Stock Out
+  history/                # filter bar หน้าประวัติ
 lib/
-  utils.ts               # cn() helper
-  generated/prisma/      # Prisma Client ที่ถูก generate (gitignored — อย่าแก้มือ)
+  utils.ts                # cn() helper
+  prisma.ts               # Prisma Client singleton (globalThis กัน hot-reload) — import จากที่นี่ที่เดียว
+  format.ts                # ตัวช่วย format เลข/เงิน/วันที่ (th-TH)
+  actions/                 # Server Actions ("use server") — products.ts, stock.ts, types.ts (ActionState)
+  generated/prisma/       # Prisma Client ที่ถูก generate (gitignored — อย่าแก้มือ)
 prisma/
-  schema.prisma          # data model
-  seed.ts                # seed SKU-1001..1007
-  migrations/            # migration history
-docs/spec.md             # สเปคฉบับเต็ม
-prisma.config.ts         # config ของ Prisma 7 (โหลด .env, ชี้ schema/seed)
-.env                     # DATABASE_URL (gitignored)
+  schema.prisma           # data model
+  seed.ts                 # seed SKU-1001..1007
+  migrations/              # migration history
+.claude/commands/         # slash commands: /add-product, /stock-report, /db-reset
+docs/spec.md              # สเปคฉบับเต็ม
+project-ui/                # ต้นแบบดีไซน์ (PNTC Stock — teal/amber, Inter+Anuphan) อ้างอิงเท่านั้น ไม่ใช่ source of truth ของโค้ด
+prisma.config.ts          # config ของ Prisma 7 (โหลด .env, ชี้ schema/seed)
+.env                      # DATABASE_URL (gitignored)
 ```
 
 ---
@@ -62,6 +76,9 @@ prisma.config.ts         # config ของ Prisma 7 (โหลด .env, ชี�
 - **ห้ามใส่ semicolon** ในไฟล์ TypeScript/JavaScript ทุกไฟล์ (ยกเว้น `next-env.d.ts` ที่ auto-generate)
 - **UI ภาษาไทยทั้งหมด** — ข้อความ error, toast, label ทุกอย่างเป็นภาษาไทย
 - **import alias `@/*`** ชี้ที่ root ของโปรเจกต์ (เช่น `@/lib/utils`, `@/components/ui/button`)
+- **Dark/Light mode** ผ่าน `next-themes` (`attribute="class"`, default `system`) — `ThemeProvider` ครอบทั้งแอปใน `app/layout.tsx`,
+  ปุ่มสลับอยู่ที่ `components/layout/theme-toggle.tsx` (มุมขวาบน). สี dark คุมผ่าน `.dark { ... }` ใน `app/globals.css`
+  (sidebar คงเป็นโทนมืดเสมอทั้งสองธีมตามดีไซน์ต้นแบบ) — ต้องเก็บค่าสี dark ให้ครบทุกครั้งที่เพิ่มสี/component ใหม่
 - ยึดตาม `docs/spec.md` เสมอ; ถ้ามีข้อตัดสินใจใหม่ให้บันทึกไว้ที่นี่
 
 ---
@@ -101,7 +118,7 @@ prisma.config.ts         # config ของ Prisma 7 (โหลด .env, ชี�
   import { PrismaClient } from "@/lib/generated/prisma/client"
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) })
   ```
-  (`new PrismaClient()` เปล่า ๆ typecheck ไม่ผ่าน). **TODO Phase 2:** ทำ singleton `lib/prisma.ts` (globalThis กัน hot-reload) แล้วให้ทั้งแอปใช้ตัวเดียว
+  (`new PrismaClient()` เปล่า ๆ typecheck ไม่ผ่าน). Singleton อยู่ที่ `lib/prisma.ts` (globalThis กัน hot-reload) — ทั้งแอป import `prisma` จากที่นี่ที่เดียว
 - **Prisma 7 datasource url อยู่ใน `prisma.config.ts`** (อ่านจาก `process.env` ผ่าน `dotenv`) ไม่ได้อยู่ใน `schema.prisma`
 - **pnpm บล็อก build script** ของ native deps — ถ้าเจอ `ERR_PNPM_IGNORED_BUILDS` ให้ตั้ง `allowBuilds: { <pkg>: true }` ใน `pnpm-workspace.yaml` แล้ว `pnpm install` ใหม่ (ตอนนี้ approve ไว้แล้ว: sharp, unrs-resolver, @prisma/engines, prisma, esbuild)
 - **shadcn CLI v3** ค้างที่ interactive prompt แม้ใส่ `--yes` — ต้องระบุ `--template next --base radix --preset nova` ให้ครบ ไม่งั้นค้างที่ prompt เลือก preset/monorepo
