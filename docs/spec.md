@@ -14,10 +14,13 @@
 - ป้องกันการเบิกจ่ายเกินจำนวนที่มีในคลัง
 - แสดง Dashboard สรุปสถานะและแจ้งเตือนสินค้าที่ถึงจุดสั่งซื้อ
 
-### ขอบเขต MVP
-- **ไม่มีระบบ login / role** ในเวอร์ชันแรก (ออกแบบเผื่อเพิ่มภายหลัง)
+### ขอบเขต MVP (Scope)
+- **มีระบบ Auth (Better Auth)**: login / register / forgot-password / reset-password + guard ทุกหน้าด้วย proxy (Next.js 16)
 - **UI ภาษาไทยทั้งหมด**
 - Single warehouse (คลังเดียว)
+
+### นอกขอบเขต MVP (Out of Scope)
+- **Role / Permission** — ยังไม่มีการแบ่งสิทธิ์ผู้ใช้ในเวอร์ชันแรก (ออกแบบเผื่อเพิ่มภายหลัง) ทุกผู้ใช้ที่ login แล้วมีสิทธิ์เท่ากัน
 
 ### Tech Stack
 | ส่วน | เทคโนโลยี |
@@ -163,6 +166,7 @@ enum TransactionType {
 - [x] Dashboard: การ์ดสรุป + รายการใกล้หมด + ความเคลื่อนไหวล่าสุด
 - [x] หน้า History + ตัวกรอง (สินค้า / ประเภท / ช่วงวันที่)
 - [x] Custom Slash Commands สำหรับงานที่ทำบ่อย (เช่น `/add-product`, `/stock-report`, `/db-reset`)
+- [x] ระบบ Auth (Better Auth): login / register / forgot-password / reset-password + guard ทุกหน้าด้วย proxy (Next.js 16)
 
 ### Phase 3 — Agentic Quality (วันที่ 3)
 ยกระดับคุณภาพด้วยเครื่องมือ agentic

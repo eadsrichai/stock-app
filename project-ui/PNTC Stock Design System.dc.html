@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+    body { margin:0; }
+  </style>
+</helmet>
+
+<div style="width:1240px;margin:0 auto;background:#F7F5F0;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;padding-bottom:80px">
+
+  <!-- COVER -->
+  <div style="background:linear-gradient(150deg,#0EA7AA 0%,#01787B 55%,#014F51 100%);padding:56px 64px 48px;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.06)"></div>
+    <div style="position:absolute;right:120px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(234,115,23,0.14)"></div>
+    <div style="position:relative;z-index:1;display:flex;align-items:center;gap:18px;margin-bottom:28px">
+      <div style="background:rgba(255,255,255,0.97);border-radius:18px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,0.18);display:flex">
+        {{ coverMark }}
+      </div>
+      <div>
+        <div style="color:rgba(255,255,255,0.6);font-size:13px;letter-spacing:0.18em;font-weight:600">DESIGN SYSTEM</div>
+        <div style="color:#fff;font-size:15px;letter-spacing:0.04em;margin-top:3px">PNTC STOCK</div>
+      </div>
+    </div>
+    <h1 style="color:#fff;font-size:46px;font-weight:700;letter-spacing:-0.02em;margin:0 0 12px;line-height:1.1">PNTC Stock Design System</h1>
+    <p style="color:rgba(255,255,255,0.75);font-size:17px;margin:0 0 28px;max-width:640px;line-height:1.5">คู่มือดีไซน์ — สี ฟอนต์ ไอคอน ปุ่ม และส่วนประกอบ UI ทั้งหมดของระบบคลังสินค้าเบิกจ่าย PNTC Stock สำหรับทีมพัฒนา (Next.js + Tailwind + shadcn/ui)</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">{{ coverChips }}</div>
+  </div>
+
+  <div style="padding:0 64px">
+    <!-- 01 COLORS -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">01</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">สีในระบบ — Color Palette</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">สีแบรนด์ Teal #01787B เป็นสีหลัก คู่กับสีส้ม Amber เป็นสีเน้น และชุดสีความหมายสำหรับสถานะสต็อก</p>
+      {{ colorsBlock }}
+    </div>
+
+    <!-- 02 TYPOGRAPHY -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">02</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">ตัวอักษร — Typography</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">Inter สำหรับภาษาอังกฤษ ตัวเลข และหน่วยเงิน · Anuphan สำหรับภาษาไทยทั้งหมด</p>
+      {{ typeBlock }}
+    </div>
+
+    <!-- 03 ICONS -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">03</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">ไอคอน — Icon Library</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">Hugeicons Stroke Rounded (แพ็กเกจฟรี) · viewBox 24×24 · stroke 1.5 · ปรับสี/ขนาด/น้ำหนักเส้นได้</p>
+      {{ iconsBlock }}
+    </div>
+
+    <!-- 04 BUTTONS -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">04</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">ปุ่ม — Buttons</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">ปุ่มหลัก ปุ่มรอง ปุ่มทำลาย และปุ่มไอคอนของระบบ shadcn/ui</p>
+      {{ buttonsBlock }}
+    </div>
+
+    <!-- 05 FORMS -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">05</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">ฟอร์ม — Inputs &amp; Controls</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">ช่องกรอกข้อมูล select สวิตช์ และแท็บ segmented control</p>
+      {{ formsBlock }}
+    </div>
+
+    <!-- 06 SURFACES -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">06</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">การ์ด &amp; สถานะ — Cards, Badges, Table Rows</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">การ์ดสรุป แถวตาราง sidebar navigation item และ status badge ของสต็อก</p>
+      {{ surfacesBlock }}
+    </div>
+
+    <!-- 07 TOKENS -->
+    <div style="padding:52px 0 0">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:6px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#01787B;color:#fff;font-size:14px;font-weight:700">07</span>
+        <h2 style="font-size:28px;font-weight:700;margin:0;letter-spacing:-0.01em">โทเคน — Radius, Elevation, Spacing</h2>
+      </div>
+      <p style="color:#8E9A97;font-size:14px;margin:0 0 24px;padding-left:48px">ค่ามาตรฐานของมุมโค้ง เงา และระยะห่าง</p>
+      {{ tokensBlock }}
+    </div>
+
+    <!-- FOOTER -->
+    <div style="margin-top:60px;padding:28px 0;border-top:1px solid #E6E2D8;display:flex;align-items:center;justify-content:space-between;color:#8E9A97;font-size:13px">
+      <span>PNTC Stock · Design System v1.0</span>
+      <span>ระบบคลังสินค้าเบิกจ่าย · 2026</span>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  C = {
+    pri:'#01787B', priLt:'#0EA7AA', priDk:'#014F51', priDeep:'#0E1817',
+    accent:'#EA7317', accentBg:'#FDECE0', accentTx:'#9A4A0E',
+    bg:'#F7F5F0', card:'#FFFFFF', border:'#E6E2D8',
+    txDk:'#1C2624', txMd:'#5B6866', txSb:'#8E9A97',
+    aGr:'#16A34A', aBg:'#DCFCE7', aTx:'#166534',
+    pGr:'#D97706', pBg:'#FEF3C7', pTx:'#92400E',
+    lRd:'#DC2626', lBg:'#FEE2E2', lTx:'#991B1B',
+    cyBg:'#E0F2FE', cyTx:'#0369A1',
+  };
+  mono = "'JetBrains Mono',monospace";
+
+  /* ─── ICON SET — Hugeicons Stroke Rounded style ─── */
+  ic(name, size, color, sw, key) {
+    const h = React.createElement;
+    size = size || 24; color = color || 'currentColor'; sw = sw || 1.5;
+    const P = {
+      grid: [["rect",{x:3,y:3,width:8,height:8,rx:2}],["rect",{x:13,y:3,width:8,height:8,rx:2}],["rect",{x:3,y:13,width:8,height:8,rx:2}],["rect",{x:13,y:13,width:8,height:8,rx:2}]],
+      box: [["path",{d:"M3 8L12 3L21 8V17C21 18 20.5 18.6 19.6 19.1L13 22.5C12.4 22.8 11.6 22.8 11 22.5L4.4 19.1C3.5 18.6 3 18 3 17V8Z"}],["path",{d:"M3 8L12 13L21 8"}],["path",{d:"M12 13V22.7"}]],
+      download: [["path",{d:"M12 3V15"}],["path",{d:"M7 11L12 16L17 11"}],["path",{d:"M4 19H20"}]],
+      upload: [["path",{d:"M12 16V4"}],["path",{d:"M7 9L12 4L17 9"}],["path",{d:"M4 19H20"}]],
+      alertTriangle: [["path",{d:"M10.2 4.5L2.8 17.5C2.3 18.3 2.9 19.5 3.9 19.5H20.1C21.1 19.5 21.7 18.3 21.2 17.5L13.8 4.5C13.3 3.6 10.7 3.6 10.2 4.5Z"}],["path",{d:"M12 9.5V13.5"}],["path",{d:"M12 16.4V16.5"}]],
+      barChart: [["path",{d:"M5 20V10"}],["path",{d:"M12 20V4"}],["path",{d:"M19 20V14"}],["path",{d:"M3 20H21"}]],
+      users: [["path",{d:"M8.5 12.5C10.4 12.5 12 10.9 12 9C12 7.1 10.4 5.5 8.5 5.5C6.6 5.5 5 7.1 5 9C5 10.9 6.6 12.5 8.5 12.5Z"}],["path",{d:"M2.5 19C2.5 15.7 5.2 13.5 8.5 13.5C11.8 13.5 14.5 15.7 14.5 19"}],["path",{d:"M15.5 6C17 6.2 18.2 7.4 18.2 9C18.2 10.6 17 11.8 15.5 12"}],["path",{d:"M16.5 13.6C19 14 21 15.9 21 18.4"}]],
+      sliders: [["path",{d:"M4 6H20"}],["circle",{cx:9,cy:6,r:2}],["path",{d:"M4 12H20"}],["circle",{cx:15,cy:12,r:2}],["path",{d:"M4 18H20"}],["circle",{cx:11,cy:18,r:2}]],
+      trash: [["path",{d:"M4 7H20"}],["path",{d:"M9 7V5C9 3.9 9.9 3 11 3H13C14.1 3 15 3.9 15 5V7"}],["path",{d:"M6.5 7L7.2 20C7.3 21.1 8.2 22 9.3 22H14.7C15.8 22 16.7 21.1 16.8 20L17.5 7"}],["path",{d:"M10.3 11V17"}],["path",{d:"M13.7 11V17"}]],
+      search: [["path",{d:"M17 17L21 21"}],["path",{d:"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z"}]],
+      calendar: [["path",{d:"M16 2V6M8 2V6"}],["path",{d:"M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z"}],["path",{d:"M3 10H21"}]],
+      clock: [["circle",{cx:12,cy:12,r:9}],["path",{d:"M12 7.5V12L15 14.5"}]],
+      history: [["path",{d:"M3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11C19 15.4183 15.4183 19 11 19C8.5 19 6.3 17.8 4.9 16"}],["path",{d:"M3 19V15H7"}],["path",{d:"M11 7V11L14 13"}]],
+      mail: [["path",{d:"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6"}],["path",{d:"M2.02 13.5C2.08 16.5 2.11 18.1 3.24 19.2C4.38 20.3 5.95 20.4 9.1 20.5C11 20.5 13 20.5 14.9 20.5C18 20.4 19.6 20.3 20.8 19.2C21.9 18.1 21.9 16.5 22 13.5C22 12.5 22 11.5 22 10.5C21.9 7.5 21.9 5.9 20.8 4.8C19.6 3.7 18 3.6 14.9 3.5C13 3.5 11 3.5 9.1 3.5C5.95 3.6 4.38 3.7 3.24 4.8C2.11 5.9 2.08 7.5 2.02 10.5"}]],
+      user: [["path",{d:"M17 8.5C17 5.73858 14.7614 3.5 12 3.5C9.23858 3.5 7 5.73858 7 8.5C7 11.2614 9.23858 13.5 12 13.5C14.7614 13.5 17 11.2614 17 8.5Z"}],["path",{d:"M19 20.5C19 16.634 15.866 13.5 12 13.5C8.13401 13.5 5 16.634 5 20.5"}]],
+      lock: [["path",{d:"M12 16.5V14.5"}],["path",{d:"M4.27 18.84C4.49 20.51 5.88 21.82 7.56 21.9C8.98 21.97 10.42 22 12 22C13.58 22 15.02 21.97 16.44 21.9C18.12 21.82 19.51 20.51 19.73 18.84C19.88 17.75 20 16.64 20 15.5C20 14.36 19.88 13.25 19.73 12.16C19.51 10.48 18.12 9.18 16.44 9.1C15.02 9.03 13.58 9 12 9C10.42 9 8.98 9.03 7.56 9.1C5.88 9.18 4.49 10.48 4.27 12.16C4.12 13.25 4 14.36 4 15.5C4 16.64 4.12 17.75 4.27 18.84Z"}],["path",{d:"M7.5 9V6.5C7.5 4.01472 9.51472 2 12 2C14.4853 2 16.5 4.01472 16.5 6.5V9"}]],
+      eye: [["path",{d:"M21.54 11.05C21.85 11.47 22 11.68 22 12C22 12.32 21.85 12.53 21.54 12.96C20.18 14.87 16.69 19 12 19C7.31 19 3.82 14.87 2.46 12.96C2.15 12.53 2 12.32 2 12C2 11.68 2.15 11.47 2.46 11.05C3.82 9.13 7.31 5 12 5C16.69 5 20.18 9.13 21.54 11.05Z"}],["path",{d:"M15 12C15 10.34 13.66 9 12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12Z"}]],
+      eyeOff: [["path",{d:"M22 8C22 8 18 14 12 14C6 14 2 8 2 8"}],["path",{d:"M15 13.5L16.5 16"}],["path",{d:"M20 11L22 13"}],["path",{d:"M2 13L4 11"}],["path",{d:"M9 13.5L7.5 16"}]],
+      bell: [["path",{d:"M20 18.5L18.35 7.93C17.86 4.81 15.17 2.5 12 2.5C8.83 2.5 6.14 4.81 5.65 7.93L4 18.5"}],["path",{d:"M20 18.5C20 16.84 16.42 15.5 12 15.5C7.58 15.5 4 16.84 4 18.5C4 20.16 7.58 21.5 12 21.5C16.42 21.5 20 20.16 20 18.5Z"}],["path",{d:"M13 18.5H11"}]],
+      login: [["path",{d:"M6 18C6 18.46 6 18.7 6.02 18.89C6.2 20.51 7.49 21.8 9.11 21.98C9.3 22 9.54 22 10 22H13C16.3 22 17.95 22 18.97 20.97C20 19.95 20 18.3 20 15V9C20 5.7 20 4.05 18.97 3.03C17.95 2 16.3 2 13 2H10C9.54 2 9.3 2 9.11 2.02C7.49 2.2 6.2 3.49 6.02 5.11C6 5.3 6 5.54 6 6"}],["path",{d:"M4.08 11.12C4 11.3 4 11.53 4 12C4 12.47 4 12.7 4.08 12.88C4.28 13.33 4.67 13.42 5.5 13.5H10.5C10.5 15.25 10.51 16.13 11.06 16.39C11.7 16.64 12.4 16.01 13.79 14.77C15.26 13.46 16 12.79 16 11.96C16 11.13 15.26 10.45 13.79 9.14C12.4 7.9 11.7 7.28 11.06 7.5C10.5 7.79 10.5 8.69 10.5 10.5H5.5C5.03 10.5 4.8 10.5 4.62 10.58C4.37 10.68 4.18 10.87 4.08 11.12Z"}]],
+      logout: [["path",{d:"M18 18C18 18.46 18 18.7 17.98 18.89C17.8 20.51 16.51 21.8 14.89 21.98C14.7 22 14.46 22 14 22H11C7.7 22 6.05 22 5.03 20.97C4 19.95 4 18.3 4 15V9C4 5.7 4 4.05 5.03 3.03C6.05 2 7.7 2 11 2H14C14.46 2 14.7 2 14.89 2.02C16.51 2.2 17.8 3.49 17.98 5.11C18 5.3 18 5.54 18 6"}],["path",{d:"M8.08 11.12C8 11.3 8 11.53 8 12C8 12.47 8 12.7 8.08 12.88C8.28 13.33 8.67 13.42 9.5 13.5H14.5C14.5 15.25 14.51 16.13 15.06 16.39C15.7 16.64 16.4 16.01 17.79 14.77C19.26 13.46 20 12.79 20 11.96C20 11.13 19.26 10.45 17.79 9.14C16.4 7.9 15.7 7.28 15.06 7.5C14.5 7.79 14.5 8.69 14.5 10.5H9.5C9.03 10.5 8.8 10.5 8.62 10.58C8.37 10.68 8.18 10.87 8.08 11.12Z"}]],
+      plus: [["path",{d:"M12 5V19"}],["path",{d:"M5 12H19"}]],
+      edit: [["path",{d:"M14.07 3.89C14.82 3.08 15.19 2.67 15.59 2.44C16.54 1.87 17.72 1.85 18.69 2.39C19.09 2.62 19.48 3.01 20.25 3.79C21.01 4.58 21.4 4.97 21.62 5.38C22.14 6.37 22.13 7.57 21.57 8.55C21.34 8.96 20.94 9.34 20.15 10.1L10.75 19.15C9.25 20.6 8.5 21.32 7.57 21.68C6.63 22.05 5.6 22.02 3.55 21.97L3.27 21.96C2.64 21.94 2.33 21.94 2.14 21.73C1.96 21.52 1.99 21.2 2.04 20.57L2.06 20.22C2.2 18.42 2.27 17.53 2.62 16.72C2.97 15.91 3.58 15.26 4.79 13.94L14.07 3.89Z"}],["path",{d:"M13 4L20 11"}]],
+      chevronL: [["path",{d:"M15 6C15 6 9 10.42 9 12C9 13.58 15 18 15 18"}]],
+      chevronR: [["path",{d:"M9 6C9 6 15 10.42 15 12C15 13.58 9 18 9 18"}]],
+      chevronDown: [["path",{d:"M6 9L12 15L18 9"}]],
+      checkCircle: [["path",{d:"M22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12Z"}],["path",{d:"M8 12.5L10.5 15L16 9"}]],
+      xCircle: [["path",{d:"M22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12Z"}],["path",{d:"M15 15L9 9M9 15L15 9"}]],
+      sun: [["path",{d:"M17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12Z"}],["path",{d:"M12 2V3.5M12 20.5V22M19.07 19.07L18.01 18.01M5.99 5.99L4.93 4.93M22 12H20.5M3.5 12H2M19.07 4.93L18.01 5.99M5.99 18.01L4.93 19.07"}]],
+      moon: [["path",{d:"M21.5 14.08C20.3 14.72 18.93 15.08 17.48 15.08C12.75 15.08 8.92 11.25 8.92 6.52C8.92 5.07 9.28 3.7 9.92 2.5C5.67 3.5 2.5 7.32 2.5 11.87C2.5 17.19 6.81 21.5 12.13 21.5C16.68 21.5 20.5 18.33 21.5 14.08Z"}]],
+      filter: [["path",{d:"M4 5H20L14 12.5V18L10 20V12.5L4 5Z"}]],
+      warehouse: [["path",{d:"M3 10L12 4L21 10V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V10Z"}],["path",{d:"M9 21V14H15V21"}]],
+    };
+    return h('svg', {key:key, viewBox:'0 0 24 24', width:size, height:size, fill:'none', stroke:color, strokeWidth:sw, strokeLinecap:'round', strokeLinejoin:'round', style:{display:'block',flexShrink:0}},
+      ...(P[name]||[]).map((p,i) => h(p[0], {key:i, ...p[1]})));
+  }
+  get iconNames(){ return ['grid','box','download','upload','alertTriangle','barChart','users','sliders','trash','search','calendar','clock','history','mail','user','lock','eye','eyeOff','bell','login','logout','plus','edit','chevronL','chevronR','chevronDown','checkCircle','xCircle','sun','moon','filter','warehouse']; }
+  HUGE = {grid:'DashboardSquare01',box:'PackageOpen',download:'DownloadCircle01',upload:'UploadCircle01',alertTriangle:'Alert02',barChart:'ChartBarLine',users:'UserGroup',sliders:'Settings03',trash:'Delete02',search:'Search01',calendar:'Calendar03',clock:'Clock01',history:'Time04',mail:'Mail01',user:'User',lock:'SquareLock02',eye:'View',eyeOff:'ViewOff',bell:'Notification03',login:'Login03',logout:'Logout03',plus:'Add01',edit:'Edit02',chevronL:'ArrowLeft01',chevronR:'ArrowRight01',chevronDown:'ArrowDown01',checkCircle:'CheckmarkCircle02',xCircle:'CancelCircle',sun:'Sun03',moon:'Moon02',filter:'FilterHorizontal',warehouse:'Building06'};
+
+  card(children, pad){ const h=React.createElement; return h('div',{style:{background:this.C.card,borderRadius:16,padding:pad||24,boxShadow:'0 2px 12px rgba(1,120,123,0.06)',border:'1px solid rgba(1,120,123,0.05)'}}, children); }
+  subTitle(t){ const h=React.createElement; return h('div',{style:{fontSize:13,fontWeight:700,color:this.C.txMd,marginBottom:14,letterSpacing:'0.04em',textTransform:'uppercase'}}, t); }
+  codePill(t){ const h=React.createElement; return h('span',{style:{fontFamily:this.mono,fontSize:11,color:this.C.txMd,background:this.C.bg,borderRadius:6,padding:'2px 7px'}}, t); }
+
+  renderCoverMark(){
+    const h = React.createElement;
+    return h('div',{style:{width:48,height:48,borderRadius:12,background:'linear-gradient(135deg,#0EA7AA,#01787B)',display:'flex',alignItems:'center',justifyContent:'center'}}, this.ic('warehouse',26,'#fff',1.8));
+  }
+  renderCoverChips(){
+    const h=React.createElement;
+    const items=[['9','สี'],['2','Font Family'],['32','ไอคอน'],['6','ปุ่ม'],['9','ส่วนประกอบ']];
+    return items.map((it,i)=>h('div',{key:i,style:{display:'flex',alignItems:'baseline',gap:7,background:'rgba(255,255,255,0.12)',border:'1px solid rgba(255,255,255,0.18)',borderRadius:20,padding:'8px 16px'}},
+      h('span',{style:{color:'#fff',fontSize:17,fontWeight:700}},it[0]),
+      h('span',{style:{color:'rgba(255,255,255,0.75)',fontSize:13}},it[1])));
+  }
+
+  /* ─── 01 COLORS ─── */
+  swatch(hex, name, role){
+    const h=React.createElement; const C=this.C;
+    const light = ['#FFFFFF','#F7F5F0','#DCFCE7','#FEF3C7','#FEE2E2','#E0F2FE','#E6E2D8','#FDECE0'].includes(hex.toUpperCase());
+    return h('div',{key:hex+name,style:{borderRadius:13,overflow:'hidden',border:`1px solid ${C.border}`,background:C.card}},
+      h('div',{style:{height:84,background:hex,borderBottom:light?`1px solid ${C.border}`:'none'}}),
+      h('div',{style:{padding:'10px 12px'}},
+        h('div',{style:{fontSize:13,fontWeight:700,color:C.txDk,marginBottom:2}},name),
+        h('div',{style:{fontSize:11,color:C.txSb,marginBottom:6}},role),
+        h('span',{style:{fontFamily:this.mono,fontSize:11.5,color:C.txMd,letterSpacing:'0.02em'}},hex)));
+  }
+  swatchGrid(items, cols){
+    const h=React.createElement;
+    return h('div',{style:{display:'grid',gridTemplateColumns:`repeat(${cols||5},1fr)`,gap:12}}, items.map(it=>this.swatch(it[0],it[1],it[2])));
+  }
+  renderColors(){
+    const h=React.createElement; const C=this.C;
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      this.card([
+        this.subTitle('Brand · สีแบรนด์'),
+        this.swatchGrid([
+          ['#01787B','Primary','ปุ่มหลัก ลิงก์ แอคทีฟ'],
+          ['#0EA7AA','Primary Light','ไล่เฉด โฮเวอร์'],
+          ['#014F51','Primary Dark','กดปุ่ม เงาเข้ม'],
+          ['#0E1817','Sidebar','พื้นหลัง sidebar'],
+          ['#EA7317','Accent','ปุ่มเตือน แจ้งเตือนด่วน'],
+        ],5)
+      ]),
+      this.card([
+        this.subTitle('Surface & Neutral · พื้นผิวและโทนกลาง'),
+        this.swatchGrid([
+          ['#F7F5F0','Background','พื้นหลังหน้าจอ'],
+          ['#FFFFFF','Card / Surface','การ์ด พื้นผิว'],
+          ['#E6E2D8','Border','เส้นขอบ เส้นคั่น'],
+          ['#1C2624','Text Dark','หัวข้อ ข้อความหลัก'],
+          ['#5B6866','Text Medium','ข้อความรอง'],
+          ['#8E9A97','Text Subtle','คำอธิบาย caption'],
+        ],6)
+      ]),
+      this.card([
+        this.subTitle('Semantic · สีตามสถานะสต็อก'),
+        h('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:14}},
+          ...[
+            ['Success · ปกติ','#16A34A','#DCFCE7','#166534','คงเหลือเพียงพอ'],
+            ['Warning · ใกล้หมด','#D97706','#FEF3C7','#92400E','คงเหลือ ≤ จุดสั่งซื้อ'],
+            ['Error · หมดสต็อก','#DC2626','#FEE2E2','#991B1B','คงเหลือ = 0'],
+            ['Info · แจ้งเตือน','#0369A1','#E0F2FE','#0369A1','ข้อความช่วยเหลือ'],
+          ].map((s,i)=>h('div',{key:i,style:{borderRadius:13,border:`1px solid ${C.border}`,overflow:'hidden',background:C.card}},
+            h('div',{style:{background:s[2],padding:'14px 14px 12px'}},
+              h('span',{style:{display:'inline-flex',alignItems:'center',gap:6,background:s[2],color:s[3],fontSize:11,fontWeight:700,padding:'4px 11px',borderRadius:20,border:`1px solid ${s[1]}33`}},
+                h('span',{style:{width:7,height:7,borderRadius:'50%',background:s[1],display:'block'}}), 'Badge')),
+            h('div',{style:{padding:'10px 13px'}},
+              h('div',{style:{fontSize:12.5,fontWeight:700,color:C.txDk,marginBottom:6}},s[0]),
+              h('div',{style:{fontSize:11,color:C.txSb,marginBottom:8}},s[4]),
+              h('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}}, [['fg',s[1]],['bg',s[2]],['tx',s[3]]].map((p,j)=>h('span',{key:j,style:{fontFamily:this.mono,fontSize:10,color:C.txMd,background:C.bg,borderRadius:5,padding:'2px 6px'}},p[1]))))))
+        )
+      ]),
+      this.card([
+        this.subTitle('Dark Sidebar · โทนมืดของแถบเมนู'),
+        h('div',{style:{background:'#0E1817',borderRadius:13,padding:18}},
+          h('div',{style:{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:12}},
+            ...[
+              ['#01787B','Active BG'],['#0E1817','Sidebar BG'],['#1B2827','Border'],['#EAF3F2','Text Active'],['#7C918E','Text Muted'],
+            ].map((s,i)=>h('div',{key:i},
+              h('div',{style:{height:56,background:s[0],borderRadius:9,border:'1px solid rgba(255,255,255,0.08)'}}),
+              h('div',{style:{fontSize:11.5,fontWeight:600,color:'#EAF3F2',marginTop:7}},s[1]),
+              h('div',{style:{fontFamily:this.mono,fontSize:10.5,color:'#7C918E',marginTop:1}},s[0])))))
+      ])
+    );
+  }
+
+  /* ─── 02 TYPOGRAPHY ─── */
+  renderType(){
+    const h=React.createElement; const C=this.C;
+    const scale=[
+      ['Display','30','700','มูลค่าสต็อกบนการ์ดสรุป','฿906,430'],
+      ['Title L','24','700','หัวข้อหน้า','จัดการสินค้า'],
+      ['Title','18','700','หัวข้อ AppBar / การ์ด','ภาพรวมคลังสินค้า'],
+      ['Section','13','700','หัวข้อกลุ่มเมนู','เมนูหลัก'],
+      ['Row Title','14','700','ชื่อสินค้าในตาราง','น้ำดื่ม 600ml (ลัง)'],
+      ['Body','14','400','เนื้อหาทั่วไป','กรอกจำนวนที่ต้องการรับเข้า'],
+      ['Label','13','600','ป้ายกำกับ field','อีเมล'],
+      ['Caption','12','400','SKU · คำอธิบาย','SKU-1001 · เครื่องดื่ม'],
+      ['Micro','11','700','ป้าย badge สถานะ','ใกล้หมด'],
+    ];
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:18}},
+        this.card([
+          h('div',{style:{display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:14}},
+            h('span',{style:{fontSize:64,fontWeight:700,fontFamily:"'Inter',sans-serif",color:C.pri,lineHeight:1}},'Aa'),
+            this.codePill('Inter')),
+          h('div',{style:{fontSize:15,fontWeight:700,color:C.txDk,marginBottom:4}},'Inter'),
+          h('div',{style:{fontSize:12.5,color:C.txSb,marginBottom:12,lineHeight:1.5}},'ภาษาอังกฤษ ตัวเลข และหน่วยเงินทั้งหมด · SKU วันที่ ราคา'),
+          h('div',{style:{fontFamily:"'Inter',sans-serif",fontSize:19,color:C.txMd,letterSpacing:'0.01em'}},'฿ 0123456789 SKU'),
+          h('div',{style:{display:'flex',gap:6,marginTop:12,flexWrap:'wrap'}},['400','500','600','700'].map(w=>h('span',{key:w,style:{fontFamily:"'Inter'",fontWeight:Number(w),fontSize:13,color:C.txDk,background:C.bg,borderRadius:6,padding:'4px 10px'}},w)))
+        ]),
+        this.card([
+          h('div',{style:{display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:14}},
+            h('span',{style:{fontSize:64,fontWeight:700,fontFamily:"'Anuphan',sans-serif",color:C.pri,lineHeight:1}},'กข'),
+            this.codePill('Anuphan')),
+          h('div',{style:{fontSize:15,fontWeight:700,color:C.txDk,marginBottom:4}},'Anuphan'),
+          h('div',{style:{fontSize:12.5,color:C.txSb,marginBottom:12,lineHeight:1.5}},'ภาษาไทยทั้งหมด · label ปุ่ม ข้อความในระบบ'),
+          h('div',{style:{fontFamily:"'Anuphan',sans-serif",fontSize:19,color:C.txMd}},'ระบบคลังสินค้าเบิกจ่าย'),
+          h('div',{style:{display:'flex',gap:6,marginTop:12,flexWrap:'wrap'}},['400','500','600','700'].map(w=>h('span',{key:w,style:{fontFamily:"'Anuphan'",fontWeight:Number(w),fontSize:13,color:C.txDk,background:C.bg,borderRadius:6,padding:'4px 10px'}},w)))
+        ])
+      ),
+      this.card([
+        this.subTitle('Type Scale · ลำดับขนาด'),
+        h('div',{style:{display:'flex',flexDirection:'column'}},
+          ...scale.map((r,i)=>h('div',{key:i,style:{display:'flex',alignItems:'center',gap:20,padding:'13px 0',borderBottom:i<scale.length-1?`1px solid ${C.border}`:'none'}},
+            h('div',{style:{width:90,flexShrink:0}}, h('div',{style:{fontSize:12.5,fontWeight:700,color:C.txDk}},r[0]), h('span',{style:{fontFamily:this.mono,fontSize:11,color:C.txSb}},r[1]+'px · '+r[2])),
+            h('div',{style:{flex:1,fontSize:Number(r[1]),fontWeight:Number(r[2]),color:C.txDk,fontFamily:"'Inter','Anuphan',sans-serif",lineHeight:1.2,overflow:'hidden',whiteSpace:'nowrap',textOverflow:'ellipsis'}},r[4]),
+            h('div',{style:{width:220,flexShrink:0,fontSize:11.5,color:C.txSb,textAlign:'right'}},r[3]))))
+      ])
+    );
+  }
+
+  /* ─── 03 ICONS ─── */
+  renderIcons(){
+    const h=React.createElement; const C=this.C;
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      this.card([
+        h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16,flexWrap:'wrap',gap:10}},
+          h('div',{style:{display:'flex',alignItems:'center',gap:9}},
+            h('span',{style:{width:9,height:9,borderRadius:'50%',background:'#EA7317',display:'block'}}),
+            h('span',{style:{fontSize:13,fontWeight:700,color:C.txDk}},'@hugeicons/core-free-icons'),
+            h('span',{style:{fontSize:12,color:C.txSb}},'· Stroke Rounded · '+this.iconNames.length+' ไอคอนที่ใช้')),
+          h('span',{style:{fontFamily:this.mono,fontSize:11,color:C.txMd,background:C.bg,borderRadius:7,padding:'4px 10px'}},'24×24 · stroke 1.5')),
+        h('div',{style:{display:'grid',gridTemplateColumns:'repeat(8,1fr)',gap:10}},
+          ...this.iconNames.map(n=>h('div',{key:n,style:{display:'flex',flexDirection:'column',alignItems:'center',gap:7,padding:'14px 4px 10px',borderRadius:11,background:C.bg,border:`1px solid ${C.border}`}},
+            this.ic(n,24,C.pri,1.5),
+            h('span',{style:{fontFamily:this.mono,fontSize:9.5,fontWeight:600,color:C.txDk,textAlign:'center',wordBreak:'break-word',lineHeight:1.25}},this.HUGE[n]||n))))
+      ]),
+      this.card([
+        this.subTitle('React Usage · วิธีเรียกใช้'),
+        h('div',{style:{background:'#0F1A18',borderRadius:12,padding:'14px 16px',fontFamily:this.mono,fontSize:12,lineHeight:1.7,color:'#EAF3F2',overflowX:'auto'}},
+          h('div',{}, h('span',{style:{color:'#7C918E'}},'// '),h('span',{style:{color:'#7C918E'}},'ปุ่มรับสินค้าเข้า')),
+          h('div',{}, h('span',{style:{color:'#7DD3FC'}},'<HugeiconsIcon'),' '),
+          h('div',{style:{paddingLeft:18}}, h('span',{style:{color:'#A3D85C'}},'icon'),'={',h('span',{style:{color:'#FCD34D'}},'DownloadCircle01Icon'),'}'),
+          h('div',{style:{paddingLeft:18}}, h('span',{style:{color:'#A3D85C'}},'color'),'=',h('span',{style:{color:'#FCA5A5'}},'"#01787B"')),
+          h('div',{style:{paddingLeft:18}}, h('span',{style:{color:'#A3D85C'}},'size'),'={',h('span',{style:{color:'#FCA5A5'}},'20'),'}'),
+          h('div',{}, '/>'))
+      ]),
+      this.card([
+        this.subTitle('Color Use · การใช้สีกับไอคอน'),
+        h('div',{style:{display:'flex',gap:14,flexWrap:'wrap'}},
+          ...[['Primary',C.pri,C.bg],['Success',C.aGr,C.aBg],['Warning',C.pGr,C.pBg],['Error',C.lRd,C.lBg],['Accent',C.accent,C.accentBg],['On Sidebar','#EAF3F2','#0E1817']].map((s,i)=>h('div',{key:i,style:{display:'flex',alignItems:'center',gap:10}},
+            h('div',{style:{width:46,height:46,borderRadius:12,background:s[2],display:'flex',alignItems:'center',justifyContent:'center'}},this.ic('box',22,s[1],1.6)),
+            h('span',{style:{fontSize:12.5,color:C.txMd,fontWeight:600}},s[0]))))
+      ])
+    );
+  }
+
+  /* ─── 04 BUTTONS ─── */
+  btnSpec(label, el, code){
+    const h=React.createElement; const C=this.C;
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:10}},
+      h('div',{style:{fontSize:12,fontWeight:700,color:C.txMd}},label),
+      h('div',{style:{display:'flex',alignItems:'center',minHeight:48}},el),
+      code?h('span',{style:{fontFamily:this.mono,fontSize:10.5,color:C.txSb,lineHeight:1.4}},code):null);
+  }
+  renderButtons(){
+    const h=React.createElement; const C=this.C;
+    const bf="'Inter','Anuphan',sans-serif";
+    const primary=h('button',{style:{background:C.pri,color:'#fff',border:'none',borderRadius:10,padding:'11px 22px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:bf,display:'flex',alignItems:'center',gap:8}},this.ic('checkCircle',17,'#fff',2),'ยืนยันรับเข้า');
+    const primaryHover=h('button',{style:{background:'#015F61',color:'#fff',border:'none',borderRadius:10,padding:'11px 22px',fontSize:14,fontWeight:600,fontFamily:bf}},'เข้าสู่ระบบ');
+    const secondary=h('button',{style:{background:C.card,color:C.txDk,border:`1px solid ${C.border}`,borderRadius:10,padding:'10px 20px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:bf}},'ยกเลิก');
+    const outline=h('button',{style:{background:C.card,color:C.pri,border:`1.5px solid ${C.pri}`,borderRadius:10,padding:'10px 20px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:bf}},'ดูรายละเอียด');
+    const danger=h('button',{style:{background:C.lBg,color:C.lRd,border:'none',borderRadius:10,padding:'10px 20px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:bf,display:'flex',alignItems:'center',gap:7}},this.ic('trash',16,C.lRd,2),'ลบสินค้า');
+    const ghost=h('button',{style:{background:'none',color:C.txMd,border:'none',borderRadius:10,padding:'10px 14px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:bf}},'ยกเลิก');
+    const iconBtn=h('button',{style:{width:38,height:38,borderRadius:10,border:`1px solid ${C.border}`,background:C.card,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}},this.ic('sun',18,C.txMd,1.7));
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      this.card([
+        this.subTitle('Button Variants (shadcn/ui)'),
+        h('div',{style:{display:'flex',gap:40,flexWrap:'wrap',rowGap:24}},
+          this.btnSpec('Default · หลัก',primary,'bg pri · radius 10 · 600'),
+          this.btnSpec('Default (hover)',primaryHover,'bg #015F61'),
+          this.btnSpec('Secondary · รอง',secondary,'bg card · border'),
+          this.btnSpec('Outline',outline,'border 1.5px pri'),
+          this.btnSpec('Destructive',danger,'bg #FEE2E2 · text #DC2626'),
+          this.btnSpec('Ghost',ghost,'transparent'),
+          this.btnSpec('Icon · โหมดกลางคืน',iconBtn,'38×38 · radius 10'))
+      ]),
+      this.card([
+        this.subTitle('States · สถานะปุ่ม'),
+        h('div',{style:{display:'flex',gap:40,flexWrap:'wrap',rowGap:20}},
+          this.btnSpec('Loading',h('button',{style:{background:'#01787B99',color:'#fff',border:'none',borderRadius:10,padding:'11px 22px',fontSize:14,fontWeight:600,fontFamily:bf,display:'flex',alignItems:'center',gap:9}},h('div',{style:{width:15,height:15,border:'2px solid rgba(255,255,255,0.35)',borderTopColor:'#fff',borderRadius:'50%',animation:'spin 0.7s linear infinite'}}),'กำลังบันทึก...'),'opacity 60%'),
+          this.btnSpec('Disabled',h('button',{style:{background:C.border,color:C.txSb,border:'none',borderRadius:10,padding:'11px 22px',fontSize:14,fontWeight:600,fontFamily:bf,cursor:'not-allowed'}},'ยืนยัน'),'bg border · text subtle'),
+          this.btnSpec('With Badge',h('div',{style:{position:'relative',width:38,height:38,borderRadius:10,border:`1px solid ${C.border}`,background:C.card,display:'flex',alignItems:'center',justifyContent:'center'}},this.ic('bell',18,C.txMd,1.7),h('span',{style:{position:'absolute',top:-5,right:-5,background:C.lRd,color:'#fff',fontSize:10,fontWeight:700,minWidth:16,height:16,borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',padding:'0 4px'}},'3')),'notification dot'))
+      ])
+    );
+  }
+
+  /* ─── 05 FORMS ─── */
+  renderForms(){
+    const h=React.createElement; const C=this.C; const bf="'Inter','Anuphan',sans-serif";
+    const field=(label,icon,val,err)=>h('div',{},
+      h('div',{style:{fontSize:13,fontWeight:600,color:C.txDk,marginBottom:6}},label),
+      h('div',{style:{background:C.card,border:`1.5px solid ${err?C.lRd:C.border}`,borderRadius:10,padding:'10px 13px',display:'flex',alignItems:'center',gap:8}},
+        icon?this.ic(icon,17,C.txSb):null,
+        h('span',{style:{flex:1,fontSize:14,color:val?C.txDk:C.txSb,fontFamily:bf}},val||'พิมพ์ข้อความ...')),
+      err?h('div',{style:{fontSize:11,color:C.lRd,marginTop:5,display:'flex',alignItems:'center',gap:5}},this.ic('xCircle',13,C.lRd,2),'จำนวนคงเหลือไม่เพียงพอ'):null);
+    const selectField=h('div',{},
+      h('div',{style:{fontSize:13,fontWeight:600,color:C.txDk,marginBottom:6}},'เลือกสินค้า'),
+      h('div',{style:{background:C.card,border:`1.5px solid ${C.border}`,borderRadius:10,padding:'10px 13px',display:'flex',alignItems:'center',gap:8}},
+        this.ic('box',17,C.txSb),
+        h('span',{style:{flex:1,fontSize:14,color:C.txDk,fontFamily:bf}},'SKU-1001 · น้ำดื่ม 600ml (ลัง)'),
+        this.ic('chevronDown',16,C.txSb)));
+    const sw=(on)=>h('div',{style:{width:42,height:24,borderRadius:20,background:on?C.pri:C.border,position:'relative',flexShrink:0}},h('div',{style:{position:'absolute',top:2.5,left:on?20:2.5,width:19,height:19,borderRadius:'50%',background:'#fff',boxShadow:'0 1px 3px rgba(0,0,0,0.3)'}}));
+    const chip=(label,active)=>h('span',{style:{background:active?C.pri:C.card,color:active?'#fff':C.txMd,border:`1.5px solid ${active?C.pri:C.border}`,borderRadius:20,padding:'6px 15px',fontSize:12,fontWeight:active?700:400,fontFamily:bf}},label);
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:18}},
+        this.card([ this.subTitle('Text Input · ช่องกรอก'), h('div',{style:{display:'flex',flexDirection:'column',gap:16}}, field('อีเมล','mail','you@example.com',false), field('จำนวนที่เบิก',null,'',true)) ]),
+        this.card([ this.subTitle('Select · เลือกสินค้า'), h('div',{style:{display:'flex',flexDirection:'column',gap:16}}, selectField, field('หมายเหตุ (ไม่บังคับ)',null,'',false)) ])
+      ),
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:18}},
+        this.card([
+          this.subTitle('Toggle & Filter Tabs'),
+          h('div',{style:{display:'flex',flexDirection:'column',gap:16}},
+            h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between'}},h('span',{style:{fontSize:13.5,fontWeight:600,color:C.txDk}},'โหมดมืด'),sw(false)),
+            h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}}, chip('ทั้งหมด',true), chip('ปกติ',false), chip('ใกล้หมด',false), chip('หมดสต็อก',false)))
+        ]),
+        this.card([
+          this.subTitle('Search & Filter Bar'),
+          h('div',{style:{display:'flex',gap:8}},
+            h('div',{style:{flex:1,background:C.card,border:`1.5px solid ${C.border}`,borderRadius:10,padding:'9px 13px',display:'flex',alignItems:'center',gap:8}},this.ic('search',16,C.txSb),h('span',{style:{fontSize:13,color:C.txSb,fontFamily:bf}},'ค้นหาชื่อ / SKU')),
+            h('div',{style:{width:40,height:40,borderRadius:10,border:`1px solid ${C.border}`,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}},this.ic('filter',17,C.txMd))
+          )
+        ])
+      )
+    );
+  }
+
+  /* ─── 06 SURFACES & BADGES ─── */
+  badge(label,bg,tx,dot){
+    const h=React.createElement;
+    return h('span',{style:{display:'inline-flex',alignItems:'center',gap:6,background:bg,color:tx,fontSize:11,fontWeight:700,padding:'4px 12px',borderRadius:20}},dot?h('span',{style:{width:7,height:7,borderRadius:'50%',background:dot,display:'block'}}):null,label);
+  }
+  renderSurfaces(){
+    const h=React.createElement; const C=this.C;
+    const statCard=h('div',{style:{background:C.card,borderRadius:16,padding:20,border:`1px solid ${C.border}`,boxShadow:'0 2px 12px rgba(1,120,123,0.06)'}},
+      h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:14}},
+        h('div',{style:{width:40,height:40,borderRadius:10,background:C.accentBg,display:'flex',alignItems:'center',justifyContent:'center'}},this.ic('box',20,C.accent,1.7)),
+        h('span',{style:{fontSize:11,color:C.txSb}},'รวม')),
+      h('div',{style:{fontSize:13,color:C.txMd,marginBottom:4}},'สินค้าทั้งหมด'),
+      h('div',{style:{fontSize:26,fontWeight:700,color:C.txDk}},'7 รายการ'));
+    const tableRow=h('div',{style:{display:'grid',gridTemplateColumns:'90px 1fr 70px 90px',gap:10,alignItems:'center',padding:'12px 14px',borderBottom:`1px solid ${C.border}`}},
+      h('span',{style:{fontFamily:this.mono,fontSize:11.5,color:C.txSb}},'SKU-1002'),
+      h('div',{},h('div',{style:{fontSize:13,fontWeight:700,color:C.txDk}},'กระดาษ A4 80 แกรม'),h('div',{style:{fontSize:11,color:C.txSb}},'เครื่องเขียน')),
+      h('span',{style:{fontSize:13,fontWeight:700,color:C.txDk}},'38'),
+      this.badge('ใกล้หมด',C.pBg,C.pTx,C.pGr));
+    const navItem=(icon,label,active)=>h('div',{style:{display:'flex',alignItems:'center',gap:10,padding:'9px 12px',borderRadius:9,background:active?'rgba(1,120,123,0.22)':'transparent',color:active?'#5FD1D4':'#9FB0AD',fontSize:13,fontWeight:active?700:500}},this.ic(icon,17,active?'#5FD1D4':'#9FB0AD',1.7),label);
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:18,alignItems:'start'}},
+        this.card([ this.subTitle('Stat Card · การ์ดสรุป'), statCard ]),
+        this.card([ this.subTitle('Sidebar Nav Item'), h('div',{style:{background:'#0E1817',borderRadius:13,padding:10,display:'flex',flexDirection:'column',gap:3}}, navItem('grid','ภาพรวม',true), navItem('box','สินค้า',false), navItem('download','รับสินค้าเข้า',false)) ])
+      ),
+      this.card([
+        this.subTitle('Table Row · แถวตารางสินค้า'),
+        h('div',{style:{border:`1px solid ${C.border}`,borderRadius:12,overflow:'hidden'}}, tableRow)
+      ]),
+      this.card([
+        this.subTitle('Status Badges · ป้ายสถานะสต็อก'),
+        h('div',{style:{display:'flex',gap:10,flexWrap:'wrap'}},this.badge('ปกติ',C.aBg,C.aTx,C.aGr),this.badge('ใกล้หมด',C.pBg,C.pTx,C.pGr),this.badge('หมดสต็อก',C.lBg,C.lTx,C.lRd),this.badge('รับเข้า',C.aBg,C.aTx,C.aGr),this.badge('เบิกจ่าย',C.accentBg,C.accentTx,C.accent))
+      ])
+    );
+  }
+
+  /* ─── 07 TOKENS ─── */
+  renderTokens(){
+    const h=React.createElement; const C=this.C;
+    const radii=[['8','input / chip'],['10','button / row'],['13','sidebar item'],['16','card'],['20','badge / pill']];
+    const shadows=[['Card','0 2px 12px rgba(1,120,123,0.06)'],['Elevated','0 8px 24px rgba(1,120,123,0.12)'],['Sidebar Active','inset 0 0 0 1px rgba(1,120,123,0.3)']];
+    const spaces=[['4','xs'],['8','base gap'],['12','gutter'],['16','card pad'],['20','section'],['24','block']];
+    return h('div',{style:{display:'flex',flexDirection:'column',gap:18}},
+      this.card([
+        this.subTitle('Border Radius · มุมโค้ง'),
+        h('div',{style:{display:'flex',gap:20,flexWrap:'wrap'}},
+          ...radii.map((r,i)=>h('div',{key:i,style:{display:'flex',flexDirection:'column',alignItems:'center',gap:8}},
+            h('div',{style:{width:64,height:64,background:'linear-gradient(135deg,#0EA7AA,#01787B)',borderRadius:Number(r[0])}}),
+            h('span',{style:{fontFamily:this.mono,fontSize:12,fontWeight:600,color:C.txDk}},r[0]+'px'),
+            h('span',{style:{fontSize:10.5,color:C.txSb}},r[1]))))
+      ]),
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:18}},
+        this.card([
+          this.subTitle('Elevation · เงา'),
+          h('div',{style:{display:'flex',flexDirection:'column',gap:18,padding:'4px 0'}},
+            ...shadows.map((s,i)=>h('div',{key:i,style:{display:'flex',alignItems:'center',gap:16}},
+              h('div',{style:{width:54,height:38,background:C.card,borderRadius:10,boxShadow:s[1],flexShrink:0}}),
+              h('div',{},h('div',{style:{fontSize:12.5,fontWeight:700,color:C.txDk}},s[0]),h('span',{style:{fontFamily:this.mono,fontSize:10,color:C.txSb}},s[1])))))
+        ]),
+        this.card([
+          this.subTitle('Spacing · ระยะห่าง'),
+          h('div',{style:{display:'flex',flexDirection:'column',gap:11,padding:'4px 0'}},
+            ...spaces.map((s,i)=>h('div',{key:i,style:{display:'flex',alignItems:'center',gap:14}},
+              h('div',{style:{width:Number(s[0])*2,height:14,background:C.accent,borderRadius:3,flexShrink:0}}),
+              h('span',{style:{fontFamily:this.mono,fontSize:12,fontWeight:600,color:C.txDk,width:42}},s[0]+'px'),
+              h('span',{style:{fontSize:11.5,color:C.txSb}},s[1]))))
+        ])
+      )
+    );
+  }
+
+  renderVals(){
+    return {
+      coverMark: this.renderCoverMark(),
+      coverChips: this.renderCoverChips(),
+      colorsBlock: this.renderColors(),
+      typeBlock: this.renderType(),
+      iconsBlock: this.renderIcons(),
+      buttonsBlock: this.renderButtons(),
+      formsBlock: this.renderForms(),
+      surfacesBlock: this.renderSurfaces(),
+      tokensBlock: this.renderTokens(),
+    };
+  }
+}
+</script>
+</body>
+</html>

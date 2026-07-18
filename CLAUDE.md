@@ -42,16 +42,22 @@ pnpm dlx shadcn@latest add <ชื่อ component>
 
 ```
 app/                      # App Router (page.tsx = Dashboard)
+  (auth)/                  # route group หน้า auth (login/register/forgot/reset) — ไม่มี sidebar
+  api/auth/[...all]/       # Better Auth Next.js handler (GET/POST)
   products/               # F1 จัดการสินค้า (CRUD + ค้นหา/กรอง)
   stock-in/                # F2 รับสินค้าเข้า
   stock-out/               # F3 เบิกจ่ายสินค้า
   history/                 # F5 ประวัติการเคลื่อนไหว
+  reports/                 # รายงานสต็อก 14 วัน (รับเข้า/เบิกจ่าย/มูลค่า + กราฟ + top movers)
+  users/                   # รายชื่อผู้ใช้ในระบบ (จากตาราง Better Auth user)
+  settings/                # ตั้งค่าบัญชี (แก้ชื่อ + เปลี่ยนรหัสผ่าน) — server ดึง session, form เป็น client
 components/
   ui/                     # shadcn components (button.tsx, ...)
-  layout/                 # AppShell (sidebar + topbar ภาษาไทย, มี mobile nav)
+  layout/                 # AppShell (sidebar 2 กลุ่ม + topbar, user-menu dropdown, mobile nav)
   products/               # ฟอร์ม/ปุ่ม/badge เฉพาะหน้าสินค้า
   stock/                  # ฟอร์ม Stock In / Stock Out
   history/                # filter bar หน้าประวัติ
+  settings/               # ฟอร์มตั้งค่าบัญชี (client, ใช้ authClient)
 lib/
   utils.ts                # cn() helper
   prisma.ts               # Prisma Client singleton (globalThis กัน hot-reload) — import จากที่นี่ที่เดียว

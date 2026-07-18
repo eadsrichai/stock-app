@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Inter','Anuphan',sans-serif; }
+    ::placeholder { color:#8E9A97; }
+    * { box-sizing:border-box; }
+  </style>
+</helmet>
+
+<div style="width:100%;min-height:100vh;background:#F7F5F0;color:#1C2624">
+
+<!-- ============ AUTH LAYOUT ============ -->
+<sc-if value="{{ isAuth }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:{{ authDir }};min-height:100vh">
+
+  <!-- Left brand panel -->
+  <div style="flex:1;min-width:{{ authLeftMinW }};background:linear-gradient(160deg,#0EA7AA 0%,#01787B 55%,#014F51 100%);padding:{{ authLeftPad }};position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,0.06)"></div>
+    <div style="position:absolute;left:-60px;bottom:-100px;width:260px;height:260px;border-radius:50%;background:rgba(234,115,23,0.14)"></div>
+
+    <div style="position:relative;z-index:1;display:flex;align-items:center;gap:14px">
+      <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.97);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.18)">{{ brandMark }}</div>
+      <div>
+        <div style="color:#fff;font-size:19px;font-weight:700;line-height:1.2">PNTC Stock</div>
+        <div style="color:rgba(255,255,255,0.65);font-size:12.5px">ระบบคลังสินค้าเบิกจ่าย</div>
+      </div>
+    </div>
+
+    <div style="position:relative;z-index:1;max-width:460px">
+      <h1 style="color:#fff;font-size:{{ authHeadlineSize }};font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin:0 0 14px">จัดการคลังสินค้า<br>อย่างชาญฉลาด</h1>
+      <sc-if value="{{ showAuthExtras }}" hint-placeholder-val="{{ true }}">
+      <p style="color:rgba(255,255,255,0.78);font-size:15px;line-height:1.6;margin:0 0 26px">ระบบเบิกจ่ายสินค้าที่ออกแบบมาเพื่อประสิทธิภาพสูงสุดขององค์กรคุณ</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.9);font-size:14px">{{ bulletCheck }}<span>ติดตามสต็อกแบบ Real-time</span></div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.9);font-size:14px">{{ bulletCheck }}<span>ป้องกันการเบิกเกินจำนวน</span></div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.9);font-size:14px">{{ bulletCheck }}<span>รายงานการเคลื่อนไหวครบถ้วน</span></div>
+      </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ showAuthExtras }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;z-index:1;color:rgba(255,255,255,0.5);font-size:12.5px">© 2026 PNTC Stock</div>
+    </sc-if>
+  </div>
+
+  <!-- Right form panel -->
+  <div style="flex:1;min-width:{{ authLeftMinW }};background:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:{{ authRightPad }}">
+    <div style="width:100%;max-width:380px">
+
+      <!-- LOGIN -->
+      <sc-if value="{{ page === 'login' }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <h2 style="font-size:24px;font-weight:700;margin:0 0 6px;color:#1C2624">เข้าสู่ระบบ</h2>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 28px">กรอกอีเมลและรหัสผ่านเพื่อเข้าใช้งาน</p>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:6px">อีเมล</div>
+            <div style="background:#FFFFFF;border:1.5px solid #E6E2D8;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+              {{ iconMail }}
+              <input type="email" placeholder="you@example.com" style="border:none;outline:none;flex:1;font-size:14.5px;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;background:transparent">
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <span style="font-size:13px;font-weight:600">รหัสผ่าน</span>
+              <a href="#" onClick="{{ goForgot }}" style="font-size:12.5px;color:#01787B;text-decoration:none;font-weight:600">ลืมรหัสผ่าน?</a>
+            </div>
+            <div style="background:#FFFFFF;border:1.5px solid #E6E2D8;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+              {{ iconLock }}
+              <input type="{{ pwInputType1 }}" placeholder="••••••••" style="border:none;outline:none;flex:1;font-size:14.5px;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;background:transparent">
+              <button onClick="{{ togglePw1 }}" style="background:none;border:none;cursor:pointer;display:flex;padding:0">{{ iconPwEye1 }}</button>
+            </div>
+          </div>
+
+          <button onClick="{{ goOverview }}" style="margin-top:6px;background:#01787B;color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter','Anuphan',sans-serif">เข้าสู่ระบบ</button>
+
+          <div style="text-align:center;font-size:13.5px;color:#5B6866;margin-top:6px">ยังไม่มีบัญชี? <a href="#" onClick="{{ goRegister }}" style="color:#01787B;font-weight:700;text-decoration:none">สมัครสมาชิก</a></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- REGISTER -->
+      <sc-if value="{{ page === 'register' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h2 style="font-size:24px;font-weight:700;margin:0 0 6px;color:#1C2624">สมัครสมาชิก</h2>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 28px">สร้างบัญชีใหม่เพื่อเริ่มใช้งาน PNTC Stock</p>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:6px">ชื่อ-นามสกุล</div>
+            <div style="background:#FFFFFF;border:1.5px solid #E6E2D8;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+              {{ iconUser }}
+              <input type="text" placeholder="ชื่อ นามสกุล" style="border:none;outline:none;flex:1;font-size:14.5px;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;background:transparent">
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:6px">อีเมล</div>
+            <div style="background:#FFFFFF;border:1.5px solid #E6E2D8;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+              {{ iconMail }}
+              <input type="email" placeholder="you@example.com" style="border:none;outline:none;flex:1;font-size:14.5px;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;background:transparent">
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:6px">รหัสผ่าน (อย่างน้อย 8 ตัว)</div>
+            <div style="background:#FFFFFF;border:1.5px solid #E6E2D8;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+              {{ iconLock }}
+              <input type="{{ pwInputType2 }}" placeholder="••••••••" style="border:none;outline:none;flex:1;font-size:14.5px;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;background:transparent">
+              <button onClick="{{ togglePw2 }}" style="background:none;border:none;cursor:pointer;display:flex;padding:0">{{ iconPwEye2 }}</button>
+            </div>
+          </div>
+
+          <button onClick="{{ goOverview }}" style="margin-top:6px;background:#01787B;color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter','Anuphan',sans-serif">สมัครสมาชิก</button>
+
+          <div style="text-align:center;font-size:13.5px;color:#5B6866;margin-top:6px">มีบัญชีแล้ว? <a href="#" onClick="{{ goLogin }}" style="color:#01787B;font-weight:700;text-decoration:none">เข้าสู่ระบบ</a></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- FORGOT PASSWORD -->
+      <sc-if value="{{ page === 'forgot' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h2 style="font-size:24px;font-weight:700;margin:0 0 6px;color:#1C2624">ลืมรหัสผ่าน?</h2>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 28px">กรอกอีเมลเพื่อรับลิงก์รีเซ็ตรหัสผ่าน</p>
+
+        <sc-if value="{{ !forgotSent }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:6px">อีเมล</div>
+            <div style="background:#FFFFFF;border:1.5px solid #E6E2D8;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+              {{ iconMail }}
+              <input type="email" placeholder="you@example.com" style="border:none;outline:none;flex:1;font-size:14.5px;font-family:'Inter','Anuphan',sans-serif;color:#1C2624;background:transparent">
+            </div>
+          </div>
+          <button onClick="{{ sendReset }}" style="margin-top:6px;background:#01787B;color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter','Anuphan',sans-serif">ส่งลิงก์รีเซ็ต</button>
+          <div style="text-align:center;font-size:13.5px;margin-top:6px"><a href="#" onClick="{{ goLogin }}" style="color:#01787B;font-weight:700;text-decoration:none">กลับไปเข้าสู่ระบบ</a></div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ forgotSent }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+          <div style="width:48px;height:48px;border-radius:12px;background:#DCFCE7;display:flex;align-items:center;justify-content:center">{{ iconCheckSent }}</div>
+          <div style="font-size:14.5px;color:#5B6866;line-height:1.6">ส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลของคุณแล้ว กรุณาตรวจสอบกล่องจดหมาย</div>
+          <a href="#" onClick="{{ goLogin }}" style="color:#01787B;font-weight:700;text-decoration:none;font-size:13.5px">กลับไปเข้าสู่ระบบ</a>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ APP SHELL ============ -->
+<sc-if value="{{ !isAuth }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh;position:relative">
+
+  <sc-if value="{{ showSidebarOverlay }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeMobileNav }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:55"></div>
+  </sc-if>
+
+  <!-- Sidebar -->
+  <div style="{{ sidebarStyle }}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:11px;padding:0 8px">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0EA7AA,#01787B);display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ brandMarkSmall }}</div>
+        <sc-if value="{{ !sidebarCollapsed }}" hint-placeholder-val="{{ true }}">
+        <div style="min-width:0">
+          <div style="color:#fff;font-size:15px;font-weight:700;line-height:1.2">PNTC Stock</div>
+          <div style="color:#7C918E;font-size:11px;white-space:nowrap">ระบบคลังสินค้าเบิกจ่าย</div>
+        </div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ mobileNavOpen }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ closeMobileNav }}" style="background:none;border:none;cursor:pointer;display:flex;padding:4px;flex-shrink:0">{{ iconX }}</button>
+      </sc-if>
+    </div>
+
+    <div>
+      <sc-if value="{{ !sidebarCollapsed }}" hint-placeholder-val="{{ true }}">
+      <div style="color:#5A6E6B;font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:0 10px 8px">เมนูหลัก</div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ navMain }}" as="item" hint-placeholder-count="5">
+          <div onClick="{{ item.go }}" style="cursor:pointer;display:flex;align-items:center;justify-content:{{ item.justify }};gap:10px;padding:9px 10px;border-radius:9px;background:{{ item.bg }};color:{{ item.color }};font-size:13.5px;font-weight:{{ item.weight }}">
+            {{ item.icon }}
+            <sc-if value="{{ item.showLabel }}" hint-placeholder-val="{{ true }}"><span style="flex:1">{{ item.label }}</span></sc-if>
+            <sc-if value="{{ item.badge }}" hint-placeholder-val="{{ false }}">
+              <span style="background:#DC2626;color:#fff;font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px">{{ item.badge }}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <sc-if value="{{ !sidebarCollapsed }}" hint-placeholder-val="{{ true }}">
+      <div style="color:#5A6E6B;font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:0 10px 8px">อื่น ๆ</div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ navOther }}" as="item" hint-placeholder-count="3">
+          <div onClick="{{ item.go }}" style="cursor:pointer;display:flex;align-items:center;justify-content:{{ item.justify }};gap:10px;padding:9px 10px;border-radius:9px;background:{{ item.bg }};color:{{ item.color }};font-size:13.5px;font-weight:{{ item.weight }}">
+            {{ item.icon }}
+            <sc-if value="{{ item.showLabel }}" hint-placeholder-val="{{ true }}"><span style="flex:1">{{ item.label }}</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px 0">
+      <sc-if value="{{ showTopbarMenuBtn }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMobileNav }}" style="width:36px;height:36px;border-radius:10px;border:1px solid #E6E2D8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ iconMenu }}</button>
+      </sc-if>
+      <sc-if value="{{ !showTopbarMenuBtn }}" hint-placeholder-val="{{ true }}"><div></div></sc-if>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button onClick="{{ toggleDark }}" style="width:36px;height:36px;border-radius:10px;border:1px solid #E6E2D8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ iconTheme }}</button>
+        <div style="position:relative">
+          <button onClick="{{ toggleUserMenu }}" style="width:36px;height:36px;border-radius:10px;background:#6D5FD6;color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer">S</button>
+          <sc-if value="{{ userMenuOpen }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ closeUserMenu }}" style="position:fixed;inset:0;z-index:70"></div>
+            <div style="position:absolute;top:44px;right:0;width:220px;background:#fff;border:1px solid #E6E2D8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.14);z-index:71;overflow:hidden">
+              <div style="padding:14px 16px;border-bottom:1px solid #F0EEE7">
+                <div style="font-size:13.5px;font-weight:700;color:#1C2624">Samit Koyom</div>
+                <div style="font-size:12px;color:#8E9A97;margin-top:2px">samit@email.com</div>
+              </div>
+              <div style="padding:6px">
+                <div onClick="{{ goSettingsFromMenu }}" style="display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:#1C2624">{{ iconSlidersSm }}แก้ไขโปรไฟล์</div>
+                <div onClick="{{ logoutFromMenu }}" style="display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:#DC2626">{{ iconLogoutSm }}ออกจากระบบ</div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;padding:{{ contentPad }}">
+
+      <!-- OVERVIEW -->
+      <sc-if value="{{ page === 'overview' }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">หน้าหลักคลังสินค้า</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">{{ todayLabel }}</p>
+
+        <div style="display:grid;grid-template-columns:{{ statGridCols }};gap:16px;margin-bottom:20px">
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(1,120,123,0.06)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:#E6F4F4;display:flex;align-items:center;justify-content:center">{{ iconBox }}</div>
+              <span style="font-size:11px;color:#8E9A97">รวม</span>
+            </div>
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:2px">สินค้าทั้งหมด</div>
+            <div style="font-size:24px;font-weight:700">{{ totalProducts }} รายการ</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(1,120,123,0.06)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:#FDECE0;display:flex;align-items:center;justify-content:center">{{ iconMoney }}</div>
+              <span style="font-size:11px;color:#16A34A;font-weight:700">▲ 3.2%</span>
+            </div>
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:2px">มูลค่าสต็อกคงเหลือ</div>
+            <div style="font-size:24px;font-weight:700">฿{{ totalValueFmt }}</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(1,120,123,0.06)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:#DCFCE7;display:flex;align-items:center;justify-content:center">{{ iconDownload }}</div>
+              <span style="font-size:11px;color:#8E9A97">วันนี้</span>
+            </div>
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:2px">รับเข้าวันนี้</div>
+            <div style="font-size:24px;font-weight:700;color:#16A34A">+0 ชิ้น</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(1,120,123,0.06)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:#FDECE0;display:flex;align-items:center;justify-content:center">{{ iconUpload }}</div>
+              <span style="font-size:11px;color:#8E9A97">วันนี้</span>
+            </div>
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:2px">เบิกจ่ายวันนี้</div>
+            <div style="font-size:24px;font-weight:700;color:#EA7317">-0 ชิ้น</div>
+          </div>
+        </div>
+
+        <div style="background:#FDECE0;border:1px solid #F4CBA6;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:20px">
+          {{ iconAlert }}
+          <div style="flex:1;font-size:13.5px;color:#7A3A0D;line-height:1.5">มีสินค้า <strong>{{ lowCount }} รายการ</strong> ที่ยอดคงเหลือต่ำกว่าจุดสั่งซื้อ และ <strong>{{ outCount }} รายการ</strong> หมดสต็อกแล้ว — ควรเปิด PO รับเข้าโดยด่วน</div>
+          <button onClick="{{ goLowStock }}" style="background:#EA7317;color:#fff;border:none;border-radius:9px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">ดูรายการ</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:{{ overviewMainCols }};gap:20px">
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:22px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+              <div style="font-size:15px;font-weight:700">รายการสินค้าในคลัง</div>
+              <a href="#" onClick="{{ goProducts }}" style="font-size:12.5px;color:#01787B;font-weight:600;text-decoration:none">ดูทั้งหมด →</a>
+            </div>
+            <div style="display:grid;grid-template-columns:72px 1fr 56px 84px;gap:8px;padding:0 4px 10px;border-bottom:1px solid #E6E2D8;font-size:11.5px;color:#8E9A97;font-weight:600;white-space:nowrap">
+              <span>SKU</span><span>ชื่อสินค้า</span><span>คงเหลือ</span><span>สถานะ</span>
+            </div>
+            <sc-for list="{{ products }}" as="p" hint-placeholder-count="7">
+              <div style="display:grid;grid-template-columns:72px 1fr 56px 84px;gap:8px;padding:12px 4px;border-bottom:1px solid #F0EEE7;align-items:center">
+                <span style="font-family:monospace;font-size:11px;color:#8E9A97">{{ p.sku }}</span>
+                <div style="min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><div style="font-size:11px;color:#8E9A97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.cat }}</div></div>
+                <span style="font-size:13px;font-weight:700">{{ p.qty }}</span>
+                <span style="display:inline-flex;align-items:center;gap:5px;background:{{ p.badgeBg }};color:{{ p.badgeTx }};font-size:10px;font-weight:700;padding:4px 8px;border-radius:20px;width:fit-content;white-space:nowrap"><span style="width:6px;height:6px;border-radius:50%;background:{{ p.badgeDot }};display:block;flex-shrink:0"></span>{{ p.statusLabel }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:22px">
+              <div style="font-size:14px;font-weight:700;margin-bottom:16px">การเคลื่อนไหวสต็อก 7 วัน</div>
+              <div style="display:flex;align-items:flex-end;gap:6px;height:110px;border-left:1px solid #E6E2D8;border-bottom:1px solid #E6E2D8;padding:4px 4px 0">
+                <sc-for list="{{ weekDays }}" as="d" hint-placeholder-count="7">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+                    <div style="width:100%;height:1px;background:#E6E2D8"></div>
+                    <span style="font-size:10px;color:#8E9A97;margin-top:6px">{{ d.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;gap:16px;margin-top:12px;font-size:11px;color:#8E9A97">
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:#16A34A;display:block"></span>รับเข้า</span>
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:#EA7317;display:block"></span>เบิกจ่าย</span>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:22px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+                <div style="font-size:14px;font-weight:700">รายการล่าสุด</div>
+                <a href="#" style="font-size:12px;color:#01787B;font-weight:600;text-decoration:none">ดูทั้งหมด →</a>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <sc-for list="{{ recentTx }}" as="t" hint-placeholder-count="5">
+                  <div style="display:flex;gap:10px;align-items:flex-start">
+                    <div style="width:30px;height:30px;border-radius:8px;background:#FDECE0;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ t.icon }}</div>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:12.5px;font-weight:700">เบิกจ่าย · {{ t.name }}</div>
+                      <div style="font-size:11px;color:#8E9A97">{{ t.note }}</div>
+                    </div>
+                    <div style="text-align:right;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:700;color:#EA7317">-{{ t.qty }}</div>
+                      <div style="font-size:10.5px;color:#8E9A97">{{ t.time }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- PRODUCTS -->
+      <sc-if value="{{ page === 'products' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px">
+          <div>
+            <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">จัดการสินค้า</h1>
+            <p style="font-size:13.5px;color:#8E9A97;margin:0">ทั้งหมด {{ totalProducts }} รายการ</p>
+          </div>
+          <button style="background:#01787B;color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px">{{ iconPlus }}เพิ่มสินค้า</button>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;overflow-x:auto">
+          <div style="min-width:920px">
+          <div style="display:grid;grid-template-columns:96px 2fr 72px 90px 110px 96px 76px;gap:10px;padding:14px 20px;background:#F7F5F0;font-size:11.5px;color:#8E9A97;font-weight:700;white-space:nowrap">
+            <span>SKU</span><span>ชื่อสินค้า</span><span>คงเหลือ</span><span>จุดสั่งซื้อ</span><span>มูลค่ารวม</span><span>สถานะ</span><span></span>
+          </div>
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="7">
+            <div style="display:grid;grid-template-columns:96px 2fr 72px 90px 110px 96px 76px;gap:10px;padding:14px 20px;border-top:1px solid #F0EEE7;align-items:center">
+              <span style="font-family:monospace;font-size:11.5px;color:#8E9A97">{{ p.sku }}</span>
+              <div style="min-width:0"><div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><div style="font-size:11px;color:#8E9A97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.cat }}</div></div>
+              <span style="font-size:13.5px;font-weight:700">{{ p.qty }}</span>
+              <span style="font-size:13px;color:#5B6866">{{ p.reorder }}</span>
+              <span style="font-size:13px;color:#5B6866;white-space:nowrap">฿{{ p.valueFmt }}</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;background:{{ p.badgeBg }};color:{{ p.badgeTx }};font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:20px;width:fit-content;white-space:nowrap">{{ p.statusLabel }}</span>
+              <div style="display:flex;gap:6px">
+                <button style="width:30px;height:30px;border-radius:8px;border:1px solid #E6E2D8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">{{ iconEdit }}</button>
+                <button style="width:30px;height:30px;border-radius:8px;border:1px solid #FEE2E2;background:#FEE2E2;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">{{ iconTrash }}</button>
+              </div>
+            </div>
+          </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- STOCK IN -->
+      <sc-if value="{{ page === 'stock-in' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">รับสินค้าเข้า</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">บันทึกการรับเข้าและเพิ่มยอดสต็อกอัตโนมัติ</p>
+
+        <div style="display:grid;grid-template-columns:{{ formGridCols }};gap:20px;align-items:start">
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:18px">
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">เลือกสินค้า</div>
+              <div style="background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;display:flex;align-items:center;gap:8px">
+                {{ iconBoxSm }}
+                <select onChange="{{ onSelectIn }}" value="{{ inSku }}" style="border:none;outline:none;flex:1;font-size:14px;color:#1C2624;background:transparent;font-family:'Inter','Anuphan',sans-serif">
+                  <sc-for list="{{ products }}" as="p" hint-placeholder-count="7">
+                    <option value="{{ p.sku }}">{{ p.optionLabel }}</option>
+                  </sc-for>
+                </select>
+              </div>
+              <div style="font-size:12px;color:#8E9A97;margin-top:6px">คงเหลือปัจจุบัน {{ inCurrentQty }} {{ inUnit }}</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">จำนวนที่รับเข้า</div>
+              <input type="number" min="1" value="{{ inQty }}" onChange="{{ onQtyIn }}" style="width:100%;background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none">
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">หมายเหตุ (ไม่บังคับ)</div>
+              <textarea rows="3" onChange="{{ onNoteIn }}" style="width:100%;background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none;resize:vertical"></textarea>
+            </div>
+            <button onClick="{{ confirmIn }}" style="background:#01787B;color:#fff;border:none;border-radius:10px;padding:12px;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">{{ iconCheckSm }}ยืนยันรับเข้า</button>
+            <sc-if value="{{ inToast }}" hint-placeholder-val="{{ false }}"><div style="background:#DCFCE7;color:#166534;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:600">{{ inToast }}</div></sc-if>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:26px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:18px">สรุปรายการ</div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EEE7"><span style="font-size:13px;color:#5B6866">คงเหลือปัจจุบัน</span><span style="font-size:14px;font-weight:700">{{ inCurrentQty }}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EEE7"><span style="font-size:13px;color:#5B6866">จำนวนที่รับเข้า</span><span style="font-size:14px;font-weight:700;color:#16A34A">+{{ inQty }}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0"><span style="font-size:13px;color:#5B6866">คงเหลือหลังทำรายการ</span><span style="font-size:15px;font-weight:700;color:#01787B">{{ inAfterQty }}</span></div>
+            <div style="background:#F7F5F0;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;color:#5B6866;line-height:1.5">💡 ระบบตรวจสอบยอดแบบเรียลไทม์ และตัดสต็อกใน Transaction เดียวเพื่อกันเบิกเกิน</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- STOCK OUT -->
+      <sc-if value="{{ page === 'stock-out' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">เบิกจ่ายสินค้า</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">บันทึกการเบิกจ่ายและตัดยอดสต็อกอัตโนมัติ (กันเบิกเกิน)</p>
+
+        <div style="display:grid;grid-template-columns:{{ formGridCols }};gap:20px;align-items:start">
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:18px">
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">เลือกสินค้า</div>
+              <div style="background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;display:flex;align-items:center;gap:8px">
+                {{ iconBoxSm }}
+                <select onChange="{{ onSelectOut }}" value="{{ outSku }}" style="border:none;outline:none;flex:1;font-size:14px;color:#1C2624;background:transparent;font-family:'Inter','Anuphan',sans-serif">
+                  <sc-for list="{{ products }}" as="p" hint-placeholder-count="7">
+                    <option value="{{ p.sku }}">{{ p.optionLabel }}</option>
+                  </sc-for>
+                </select>
+              </div>
+              <div style="font-size:12px;color:#8E9A97;margin-top:6px">คงเหลือปัจจุบัน {{ outCurrentQty }} {{ outUnit }}</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">จำนวนที่เบิก</div>
+              <input type="number" min="1" value="{{ outQty }}" onChange="{{ onQtyOut }}" style="width:100%;background:#fff;border:1.5px solid {{ outErrBorder }};border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none">
+              <sc-if value="{{ outInsufficient }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:12px;color:#DC2626;margin-top:6px;display:flex;align-items:center;gap:5px">{{ iconXSm }}จำนวนคงเหลือไม่เพียงพอ</div>
+              </sc-if>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">หมายเหตุ (ไม่บังคับ)</div>
+              <textarea rows="3" onChange="{{ onNoteOut }}" style="width:100%;background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none;resize:vertical"></textarea>
+            </div>
+            <button onClick="{{ confirmOut }}" disabled="{{ outInsufficient }}" style="background:{{ outBtnBg }};color:#fff;border:none;border-radius:10px;padding:12px;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">{{ iconCheckSm }}ยืนยันการเบิกจ่าย</button>
+            <sc-if value="{{ outToast }}" hint-placeholder-val="{{ false }}"><div style="background:#FDECE0;color:#7A3A0D;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:600">{{ outToast }}</div></sc-if>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:26px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:18px">สรุปรายการ</div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EEE7"><span style="font-size:13px;color:#5B6866">คงเหลือปัจจุบัน</span><span style="font-size:14px;font-weight:700">{{ outCurrentQty }}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0EEE7"><span style="font-size:13px;color:#5B6866">จำนวนที่เบิก</span><span style="font-size:14px;font-weight:700;color:#EA7317">-{{ outQty }}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0"><span style="font-size:13px;color:#5B6866">คงเหลือหลังทำรายการ</span><span style="font-size:15px;font-weight:700;color:{{ outAfterColor }}">{{ outAfterQty }}</span></div>
+            <div style="background:#F7F5F0;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;color:#5B6866;line-height:1.5">💡 ระบบตรวจสอบยอดแบบเรียลไทม์ และตัดสต็อกใน Transaction เดียวเพื่อกันเบิกเกิน</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- LOW STOCK -->
+      <sc-if value="{{ page === 'low-stock' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">สินค้าใกล้หมด</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">รายการที่คงเหลือต่ำกว่าหรือเท่ากับจุดสั่งซื้อ ({{ lowStockItems.length }} รายการ)</p>
+
+        <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;overflow-x:auto">
+          <div style="min-width:760px">
+          <div style="display:grid;grid-template-columns:90px 2fr 76px 96px 96px 96px;gap:10px;padding:14px 20px;background:#F7F5F0;font-size:11.5px;color:#8E9A97;font-weight:700;white-space:nowrap">
+            <span>SKU</span><span>ชื่อสินค้า</span><span>คงเหลือ</span><span>จุดสั่งซื้อ</span><span>สถานะ</span><span></span>
+          </div>
+          <sc-for list="{{ lowStockItems }}" as="p" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:90px 2fr 76px 96px 96px 96px;gap:10px;padding:14px 20px;border-top:1px solid #F0EEE7;align-items:center">
+              <span style="font-family:monospace;font-size:11.5px;color:#8E9A97">{{ p.sku }}</span>
+              <div style="min-width:0"><div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><div style="font-size:11px;color:#8E9A97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.cat }}</div></div>
+              <span style="font-size:13.5px;font-weight:700">{{ p.qty }}</span>
+              <span style="font-size:13px;color:#5B6866">{{ p.reorder }}</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;background:{{ p.badgeBg }};color:{{ p.badgeTx }};font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:20px;width:fit-content;white-space:nowrap">{{ p.statusLabel }}</span>
+              <button onClick="{{ goStockIn }}" style="background:#01787B;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;width:fit-content;white-space:nowrap">รับเข้า</button>
+            </div>
+          </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- REPORTS -->
+      <sc-if value="{{ page === 'reports' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">รายงานสต็อก</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">ช่วงข้อมูล 14 วันล่าสุด</p>
+
+        <div style="display:grid;grid-template-columns:{{ reportStatCols }};gap:16px;margin-bottom:20px">
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px">
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:8px">รับเข้าสะสม (14 วัน)</div>
+            <div style="font-size:22px;font-weight:700;color:#16A34A">+0 ชิ้น</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px">
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:8px">เบิกจ่ายสะสม (14 วัน)</div>
+            <div style="font-size:22px;font-weight:700;color:#EA7317">-0 ชิ้น</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:20px">
+            <div style="font-size:12.5px;color:#5B6866;margin-bottom:8px">มูลค่าสต็อกคงเหลือ</div>
+            <div style="font-size:22px;font-weight:700">฿{{ totalValueFmt }}</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:{{ reportChartCols }};gap:20px">
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:22px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px">แนวโน้มการเคลื่อนไหวสต็อก 14 วัน</div>
+            <div style="display:flex;align-items:flex-end;gap:4px;height:150px;border-left:1px solid #E6E2D8;border-bottom:1px solid #E6E2D8;padding:4px 4px 0">
+              <sc-for list="{{ twoWeekDays }}" as="d" hint-placeholder-count="14">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+                  <div style="width:100%;height:1px;background:#E6E2D8"></div>
+                  <span style="font-size:9px;color:#8E9A97;margin-top:6px;white-space:nowrap">{{ d.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:22px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px">สินค้าเคลื่อนไหวสูงสุด</div>
+            <div style="font-size:13px;color:#8E9A97">ยังไม่มีข้อมูลเคลื่อนไหว</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- USERS -->
+      <sc-if value="{{ page === 'users' }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">ผู้ใช้งาน</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">บัญชีผู้ใช้ทั้งหมดในระบบ ({{ users.length }} คน)</p>
+
+        <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;overflow-x:auto">
+          <div style="min-width:640px">
+          <div style="display:grid;grid-template-columns:1.4fr 1.4fr 90px 130px;gap:10px;padding:14px 20px;background:#F7F5F0;font-size:11.5px;color:#8E9A97;font-weight:700;white-space:nowrap">
+            <span>ผู้ใช้</span><span>อีเมล</span><span>บทบาท</span><span>สมัครเมื่อ</span>
+          </div>
+          <sc-for list="{{ users }}" as="u" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:1.4fr 1.4fr 90px 130px;gap:10px;padding:14px 20px;border-top:1px solid #F0EEE7;align-items:center">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div style="width:32px;height:32px;border-radius:8px;background:#6D5FD6;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ u.initial }}</div>
+                <span style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.name }}</span>
+              </div>
+              <span style="font-size:13px;color:#5B6866;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.email }}</span>
+              <span style="background:#F0EEE7;color:#5B6866;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;width:fit-content;white-space:nowrap">{{ u.role }}</span>
+              <span style="font-size:13px;color:#5B6866;white-space:nowrap">{{ u.joined }}</span>
+            </div>
+          </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- SETTINGS -->
+      <sc-if value="{{ page === 'settings' }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:640px">
+        <h1 style="font-size:24px;font-weight:700;margin:0 0 4px">แก้ไขโปรไฟล์</h1>
+        <p style="font-size:13.5px;color:#8E9A97;margin:0 0 22px">จัดการข้อมูลส่วนตัวและความปลอดภัยของบัญชี</p>
+
+        <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:26px;margin-bottom:20px">
+          <div style="font-size:15px;font-weight:700;margin-bottom:2px">ข้อมูลส่วนตัว</div>
+          <div style="font-size:12.5px;color:#8E9A97;margin-bottom:18px">แก้ไขชื่อที่แสดงในระบบ</div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">ชื่อที่แสดง</div>
+              <input type="text" value="Samit Koyom" style="width:100%;background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none">
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">อีเมล</div>
+              <input type="email" value="samit@email.com" disabled="" style="width:100%;background:#F7F5F0;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none;color:#8E9A97">
+              <div style="font-size:11.5px;color:#8E9A97;margin-top:6px">อีเมลไม่สามารถเปลี่ยนได้</div>
+            </div>
+            <button style="background:#01787B;color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;width:fit-content">บันทึกการเปลี่ยนแปลง</button>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:26px">
+          <div style="font-size:15px;font-weight:700;margin-bottom:2px">เปลี่ยนรหัสผ่าน</div>
+          <div style="font-size:12.5px;color:#8E9A97;margin-bottom:18px">อัปเดตรหัสผ่านเพื่อความปลอดภัยของบัญชี</div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">รหัสผ่านปัจจุบัน</div>
+              <div style="background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;display:flex;align-items:center;gap:8px">
+                <input type="{{ pwInputType3 }}" style="border:none;outline:none;flex:1;font-size:14px;font-family:'Inter','Anuphan',sans-serif;background:transparent">
+                <button onClick="{{ togglePw3 }}" style="background:none;border:none;cursor:pointer;display:flex;padding:0">{{ iconPwEye3 }}</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">รหัสผ่านใหม่</div>
+              <input type="password" style="width:100%;background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none">
+              <div style="font-size:11.5px;color:#8E9A97;margin-top:6px">อย่างน้อย 8 ตัวอักษร</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:6px">ยืนยันรหัสผ่านใหม่</div>
+              <input type="password" style="width:100%;background:#fff;border:1.5px solid #E6E2D8;border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter','Anuphan',sans-serif;outline:none">
+            </div>
+            <button style="background:#01787B;color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;width:fit-content">เปลี่ยนรหัสผ่าน</button>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    page: 'login',
+    dark: false,
+    showPw1: false, showPw2: false, showPw3: false,
+    forgotSent: false,
+    inSku: 'SKU-1001', inQty: 1, inNote: '',
+    outSku: 'SKU-1001', outQty: 1, outNote: '',
+    inToast: '', outToast: '',
+    vw: (typeof window !== 'undefined' ? window.innerWidth : 1280),
+    mobileNavOpen: false,
+    userMenuOpen: false,
+  };
+
+  componentDidMount(){
+    this._onResize = () => this.setState({vw: window.innerWidth});
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount(){
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+  }
+
+  RAW = [
+    {sku:'SKU-1001', name:'น้ำดื่ม 600ml (ลัง)', cat:'เครื่องดื่ม', unit:'ลัง', qty:428, reorder:50, price:2000},
+    {sku:'SKU-1002', name:'กระดาษ A4 80 แกรม', cat:'เครื่องเขียน', unit:'รีม', qty:38, reorder:60, price:120},
+    {sku:'SKU-1003', name:'หมึกพิมพ์ HP 682 ดำ', cat:'อุปกรณ์ IT', unit:'ตลับ', qty:0, reorder:10, price:690},
+    {sku:'SKU-1004', name:'ถุงมือยาง (กล่อง)', cat:'อุปกรณ์ทั่วไป', unit:'กล่อง', qty:156, reorder:40, price:150},
+    {sku:'SKU-1005', name:'เจลแอลกอฮอล์ 5 ลิตร', cat:'ของใช้', unit:'แกลลอน', qty:12, reorder:20, price:600},
+    {sku:'SKU-1006', name:'กล่องพัสดุ เบอร์ C', cat:'บรรจุภัณฑ์', unit:'ใบ', qty:890, reorder:200, price:15},
+    {sku:'SKU-1007', name:'เทปกาวใส 2 นิ้ว', cat:'บรรจุภัณฑ์', unit:'ม้วน', qty:64, reorder:30, price:30},
+  ];
+
+  TX = [
+    {name:'เทปกาวใส 2 นิ้ว', qty:29, note:'เบิกแผนกบรรจุภัณฑ์', time:'14:00'},
+    {name:'เจลแอลกอฮอล์ 5 ลิตร', qty:8, note:'เบิกจุดล้างมือชั้น 1-4', time:'11:30'},
+    {name:'ถุงมือยาง (กล่อง)', qty:18, note:'เบิกแผนกสินค้า', time:'11:00'},
+    {name:'น้ำดื่ม 600ml (ลัง)', qty:80, note:'เบิกห้องประชุมใหญ่วันนี้', time:'10:30'},
+    {name:'กระดาษ A4 80 แกรม', qty:50, note:'เบิกผู้จัดการ สมชาย ใจดี, PO-2026-0312', time:'10:00'},
+  ];
+
+  USERS = [
+    {name:'Samit Koyom', email:'samit@email.com', role:'staff', joined:'15 มิ.ย. 2569', initial:'S'},
+  ];
+
+  /* ─── icon primitive (Hugeicons Stroke Rounded style) ─── */
+  ic(name, size, color, sw) {
+    const h = React.createElement;
+    size = size || 20; color = color || 'currentColor'; sw = sw || 1.6;
+    const P = {
+      warehouse: [["path",{d:"M3 10L12 4L21 10V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V10Z"}],["path",{d:"M9 21V14H15V21"}]],
+      grid: [["rect",{x:3,y:3,width:8,height:8,rx:2}],["rect",{x:13,y:3,width:8,height:8,rx:2}],["rect",{x:3,y:13,width:8,height:8,rx:2}],["rect",{x:13,y:13,width:8,height:8,rx:2}]],
+      box: [["path",{d:"M3 8L12 3L21 8V17C21 18 20.5 18.6 19.6 19.1L13 22.5C12.4 22.8 11.6 22.8 11 22.5L4.4 19.1C3.5 18.6 3 18 3 17V8Z"}],["path",{d:"M3 8L12 13L21 8"}],["path",{d:"M12 13V22.7"}]],
+      download: [["path",{d:"M12 3V15"}],["path",{d:"M7 11L12 16L17 11"}],["path",{d:"M4 19H20"}]],
+      upload: [["path",{d:"M12 16V4"}],["path",{d:"M7 9L12 4L17 9"}],["path",{d:"M4 19H20"}]],
+      alertTriangle: [["path",{d:"M10.2 4.5L2.8 17.5C2.3 18.3 2.9 19.5 3.9 19.5H20.1C21.1 19.5 21.7 18.3 21.2 17.5L13.8 4.5C13.3 3.6 10.7 3.6 10.2 4.5Z"}],["path",{d:"M12 9.5V13.5"}],["path",{d:"M12 16.4V16.5"}]],
+      barChart: [["path",{d:"M5 20V10"}],["path",{d:"M12 20V4"}],["path",{d:"M19 20V14"}],["path",{d:"M3 20H21"}]],
+      users: [["path",{d:"M8.5 12.5C10.4 12.5 12 10.9 12 9C12 7.1 10.4 5.5 8.5 5.5C6.6 5.5 5 7.1 5 9C5 10.9 6.6 12.5 8.5 12.5Z"}],["path",{d:"M2.5 19C2.5 15.7 5.2 13.5 8.5 13.5C11.8 13.5 14.5 15.7 14.5 19"}],["path",{d:"M15.5 6C17 6.2 18.2 7.4 18.2 9C18.2 10.6 17 11.8 15.5 12"}],["path",{d:"M16.5 13.6C19 14 21 15.9 21 18.4"}]],
+      sliders: [["path",{d:"M4 6H20"}],["circle",{cx:9,cy:6,r:2}],["path",{d:"M4 12H20"}],["circle",{cx:15,cy:12,r:2}],["path",{d:"M4 18H20"}],["circle",{cx:11,cy:18,r:2}]],
+      trash: [["path",{d:"M4 7H20"}],["path",{d:"M9 7V5C9 3.9 9.9 3 11 3H13C14.1 3 15 3.9 15 5V7"}],["path",{d:"M6.5 7L7.2 20C7.3 21.1 8.2 22 9.3 22H14.7C15.8 22 16.7 21.1 16.8 20L17.5 7"}],["path",{d:"M10.3 11V17"}],["path",{d:"M13.7 11V17"}]],
+      edit: [["path",{d:"M14.07 3.89C14.82 3.08 15.19 2.67 15.59 2.44C16.54 1.87 17.72 1.85 18.69 2.39C19.09 2.62 19.48 3.01 20.25 3.79C21.01 4.58 21.4 4.97 21.62 5.38C22.14 6.37 22.13 7.57 21.57 8.55C21.34 8.96 20.94 9.34 20.15 10.1L10.75 19.15C9.25 20.6 8.5 21.32 7.57 21.68C6.63 22.05 5.6 22.02 3.55 21.97L3.27 21.96C2.64 21.94 2.33 21.94 2.14 21.73C1.96 21.52 1.99 21.2 2.04 20.57L2.06 20.22C2.2 18.42 2.27 17.53 2.62 16.72C2.97 15.91 3.58 15.26 4.79 13.94L14.07 3.89Z"}],["path",{d:"M13 4L20 11"}]],
+      plus: [["path",{d:"M12 5V19"}],["path",{d:"M5 12H19"}]],
+      mail: [["path",{d:"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6"}],["path",{d:"M2.02 13.5C2.08 16.5 2.11 18.1 3.24 19.2C4.38 20.3 5.95 20.4 9.1 20.5C11 20.5 13 20.5 14.9 20.5C18 20.4 19.6 20.3 20.8 19.2C21.9 18.1 21.9 16.5 22 13.5C22 12.5 22 11.5 22 10.5C21.9 7.5 21.9 5.9 20.8 4.8C19.6 3.7 18 3.6 14.9 3.5C13 3.5 11 3.5 9.1 3.5C5.95 3.6 4.38 3.7 3.24 4.8C2.11 5.9 2.08 7.5 2.02 10.5"}]],
+      user: [["path",{d:"M17 8.5C17 5.73858 14.7614 3.5 12 3.5C9.23858 3.5 7 5.73858 7 8.5C7 11.2614 9.23858 13.5 12 13.5C14.7614 13.5 17 11.2614 17 8.5Z"}],["path",{d:"M19 20.5C19 16.634 15.866 13.5 12 13.5C8.13401 13.5 5 16.634 5 20.5"}]],
+      lock: [["path",{d:"M12 16.5V14.5"}],["path",{d:"M4.27 18.84C4.49 20.51 5.88 21.82 7.56 21.9C8.98 21.97 10.42 22 12 22C13.58 22 15.02 21.97 16.44 21.9C18.12 21.82 19.51 20.51 19.73 18.84C19.88 17.75 20 16.64 20 15.5C20 14.36 19.88 13.25 19.73 12.16C19.51 10.48 18.12 9.18 16.44 9.1C15.02 9.03 13.58 9 12 9C10.42 9 8.98 9.03 7.56 9.1C5.88 9.18 4.49 10.48 4.27 12.16C4.12 13.25 4 14.36 4 15.5C4 16.64 4.12 17.75 4.27 18.84Z"}],["path",{d:"M7.5 9V6.5C7.5 4.01472 9.51472 2 12 2C14.4853 2 16.5 4.01472 16.5 6.5V9"}]],
+      eye: [["path",{d:"M21.54 11.05C21.85 11.47 22 11.68 22 12C22 12.32 21.85 12.53 21.54 12.96C20.18 14.87 16.69 19 12 19C7.31 19 3.82 14.87 2.46 12.96C2.15 12.53 2 12.32 2 12C2 11.68 2.15 11.47 2.46 11.05C3.82 9.13 7.31 5 12 5C16.69 5 20.18 9.13 21.54 11.05Z"}],["path",{d:"M15 12C15 10.34 13.66 9 12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12Z"}]],
+      eyeOff: [["path",{d:"M22 8C22 8 18 14 12 14C6 14 2 8 2 8"}],["path",{d:"M15 13.5L16.5 16"}],["path",{d:"M20 11L22 13"}],["path",{d:"M2 13L4 11"}],["path",{d:"M9 13.5L7.5 16"}]],
+      sun: [["path",{d:"M17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12Z"}],["path",{d:"M12 2V3.5M12 20.5V22M19.07 19.07L18.01 18.01M5.99 5.99L4.93 4.93M22 12H20.5M3.5 12H2M19.07 4.93L18.01 5.99M5.99 18.01L4.93 19.07"}]],
+      moon: [["path",{d:"M21.5 14.08C20.3 14.72 18.93 15.08 17.48 15.08C12.75 15.08 8.92 11.25 8.92 6.52C8.92 5.07 9.28 3.7 9.92 2.5C5.67 3.5 2.5 7.32 2.5 11.87C2.5 17.19 6.81 21.5 12.13 21.5C16.68 21.5 20.5 18.33 21.5 14.08Z"}]],
+      checkCircle: [["path",{d:"M22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12Z"}],["path",{d:"M8 12.5L10.5 15L16 9"}]],
+      xCircle: [["path",{d:"M22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12Z"}],["path",{d:"M15 15L9 9M9 15L15 9"}]],
+      banknote: [["path",{d:"M14.5 12C14.5 13.38 13.38 14.5 12 14.5C10.62 14.5 9.5 13.38 9.5 12C9.5 10.62 10.62 9.5 12 9.5C13.38 9.5 14.5 10.62 14.5 12Z"}],["path",{d:"M16 5C18.48 5 20.19 5.38 21.13 5.68C21.68 5.85 22 6.36 22 6.93V16.68C22 17.8 20.77 18.64 19.68 18.43C18.74 18.25 17.51 18.11 16 18.11C11.25 18.11 10.11 19.92 3.14 18.38C2.47 18.23 2 17.63 2 16.94V6.92C2 5.95 2.92 5.23 3.88 5.42C10.2 6.68 11.42 5 16 5Z"}]],
+      logout: [["path",{d:"M18 18C18 18.46 18 18.7 17.98 18.89C17.8 20.51 16.51 21.8 14.89 21.98C14.7 22 14.46 22 14 22H11C7.7 22 6.05 22 5.03 20.97C4 19.95 4 18.3 4 15V9C4 5.7 4 4.05 5.03 3.03C6.05 2 7.7 2 11 2H14C14.46 2 14.7 2 14.89 2.02C16.51 2.2 17.8 3.49 17.98 5.11C18 5.3 18 5.54 18 6"}],["path",{d:"M8.08 11.12C8 11.3 8 11.53 8 12C8 12.47 8 12.7 8.08 12.88C8.28 13.33 8.67 13.42 9.5 13.5H14.5C14.5 15.25 14.51 16.13 15.06 16.39C15.7 16.64 16.4 16.01 17.79 14.77C19.26 13.46 20 12.79 20 11.96C20 11.13 19.26 10.45 17.79 9.14C16.4 7.9 15.7 7.28 15.06 7.5C14.5 7.79 14.5 8.69 14.5 10.5H9.5C9.03 10.5 8.8 10.5 8.62 10.58C8.37 10.68 8.18 10.87 8.08 11.12Z"}]],
+    };
+    return h('svg', {viewBox:'0 0 24 24', width:size, height:size, fill:'none', stroke:color, strokeWidth:sw, strokeLinecap:'round', strokeLinejoin:'round', style:{display:'block',flexShrink:0}},
+      ...(P[name]||[]).map((p,i) => h(p[0], {key:i, ...p[1]})));
+  }
+
+  fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+  statusOf(p){
+    if (p.qty <= 0) return {statusLabel:'หมดสต็อก', badgeBg:'#FEE2E2', badgeTx:'#991B1B', badgeDot:'#DC2626'};
+    if (p.qty <= p.reorder) return {statusLabel:'ใกล้หมด', badgeBg:'#FEF3C7', badgeTx:'#92400E', badgeDot:'#D97706'};
+    return {statusLabel:'ปกติ', badgeBg:'#DCFCE7', badgeTx:'#166534', badgeDot:'#16A34A'};
+  }
+
+  setPage(p){ return () => this.setState({page:p, mobileNavOpen:false}); }
+
+  renderVals(){
+    const s = this.state;
+    const isAuth = s.page === 'login' || s.page === 'register' || s.page === 'forgot';
+
+    const vw = s.vw || 1280;
+    const isMobile = vw < 768;
+    const isTablet = vw >= 768 && vw < 1024;
+    const isDesktop = vw >= 1024;
+    const sidebarCollapsed = isTablet;
+    const sidebarWidthPx = isMobile ? 260 : (isTablet ? 76 : 248);
+
+    const products = this.RAW.map(p => ({
+      ...p,
+      value: p.qty * p.price,
+      valueFmt: this.fmt(p.qty * p.price),
+      optionLabel: p.sku + ' · ' + p.name,
+      ...this.statusOf(p),
+    }));
+    const totalProducts = products.length;
+    const totalValue = products.reduce((a,p)=>a+p.value,0);
+    const lowStockItems = products.filter(p => p.qty <= p.reorder && p.qty > 0);
+    const outItems = products.filter(p => p.qty <= 0);
+    const lowStockAll = products.filter(p => p.qty <= p.reorder);
+
+    const recentTx = this.TX.map(t => ({...t, icon: this.ic('upload', 15, '#EA7317', 2)}));
+    const weekDays = ['อา','จ','อ','พ','พฤ','ศ','ส'].map(l => ({label:l}));
+    const twoWeekDays = ['28 มิ.ย.','29','30','1 ก.ค.','2','3','4','5','6','7','8','9','10','11'].map(l => ({label:l}));
+
+    const inProduct = products.find(p => p.sku === s.inSku) || products[0];
+    const outProduct = products.find(p => p.sku === s.outSku) || products[0];
+    const outInsufficient = Number(s.outQty) > outProduct.qty;
+
+    const navDef = [
+      {key:'overview', label:'ภาพรวม', icon:'grid'},
+      {key:'products', label:'สินค้า', icon:'box'},
+      {key:'stock-in', label:'รับสินค้าเข้า', icon:'download'},
+      {key:'stock-out', label:'เบิกจ่ายสินค้า', icon:'upload'},
+      {key:'low-stock', label:'สินค้าใกล้หมด', icon:'alertTriangle', badge: lowStockAll.length},
+    ];
+    const otherDef = [
+      {key:'reports', label:'รายงาน', icon:'barChart'},
+      {key:'users', label:'ผู้ใช้งาน', icon:'users'},
+      {key:'settings', label:'ตั้งค่า', icon:'sliders'},
+    ];
+    const mapNav = (arr) => arr.map(n => {
+      const active = s.page === n.key;
+      return {
+        key:n.key, label:n.label, badge: (n.badge && !sidebarCollapsed) ? n.badge : 0,
+        showLabel: !sidebarCollapsed,
+        justify: sidebarCollapsed ? 'center' : 'flex-start',
+        bg: active ? 'rgba(1,120,123,0.22)' : 'transparent',
+        color: active ? '#5FD1D4' : '#9FB0AD',
+        weight: active ? 700 : 500,
+        icon: this.ic(n.icon, 17, active ? '#5FD1D4' : '#9FB0AD', 1.7),
+        go: this.setPage(n.key),
+      };
+    });
+
+    return {
+      isAuth,
+      page: s.page,
+      forgotSent: s.forgotSent,
+
+      isMobile, isTablet, isDesktop, sidebarCollapsed,
+      mobileNavOpen: s.mobileNavOpen,
+      toggleMobileNav: () => this.setState(st => ({mobileNavOpen: !st.mobileNavOpen})),
+      closeMobileNav: () => this.setState({mobileNavOpen:false}),
+      iconMenu: this.ic('sliders', 19, '#5B6866', 1.8),
+      iconX: this.ic('xCircle', 20, '#fff', 1.6),
+
+      userMenuOpen: s.userMenuOpen,
+      toggleUserMenu: () => this.setState(st => ({userMenuOpen: !st.userMenuOpen})),
+      closeUserMenu: () => this.setState({userMenuOpen:false}),
+      iconUserSm: this.ic('user', 15, '#5B6866'),
+      iconSlidersSm: this.ic('sliders', 15, '#5B6866'),
+      iconLogoutSm: this.ic('logout', 15, '#DC2626'),
+      goSettingsFromMenu: () => this.setState({page:'settings', userMenuOpen:false}),
+      logoutFromMenu: () => this.setState({page:'login', userMenuOpen:false}),
+
+      authDir: isMobile ? 'column' : 'row',
+      authLeftMinW: isMobile ? '100%' : '420px',
+      authLeftPad: isMobile ? '28px 24px' : '56px 64px',
+      authHeadlineSize: isMobile ? '28px' : '38px',
+      authRightPad: isMobile ? '32px 20px' : '40px',
+      showAuthExtras: !isMobile,
+
+      sidebarStyle: {
+        width: sidebarWidthPx,
+        flexShrink: 0,
+        background: 'linear-gradient(165deg,#0F3B39 0%,#0E1817 60%)',
+        padding: '22px 14px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 22,
+        position: isMobile ? 'fixed' : 'static',
+        top: 0, left: 0, height: isMobile ? '100vh' : 'auto',
+        zIndex: 60,
+        transform: isMobile ? (s.mobileNavOpen ? 'translateX(0)' : 'translateX(-100%)') : 'none',
+        transition: 'transform 0.25s ease',
+        overflowY: 'auto',
+      },
+      showSidebarOverlay: isMobile && s.mobileNavOpen,
+      showTopbarMenuBtn: isMobile,
+
+      statGridCols: isMobile ? '1fr' : (isTablet ? '1fr 1fr' : 'repeat(4,1fr)'),
+      overviewMainCols: (isMobile || isTablet) ? '1fr' : '1.4fr 1fr',
+      formGridCols: isMobile ? '1fr' : '1.4fr 1fr',
+      reportStatCols: isMobile ? '1fr' : 'repeat(3,1fr)',
+      reportChartCols: isDesktop ? '1.5fr 1fr' : '1fr',
+      contentPad: isMobile ? '16px 16px 40px' : '20px 32px 48px',
+
+      brandMark: this.ic('warehouse', 26, '#01787B', 1.8),
+      brandMarkSmall: this.ic('warehouse', 20, '#fff', 1.8),
+      bulletCheck: this.ic('checkCircle', 17, '#fff', 1.8),
+      iconCheckSent: this.ic('checkCircle', 24, '#16A34A', 1.8),
+
+      iconMail: this.ic('mail', 17, '#8E9A97'),
+      iconLock: this.ic('lock', 17, '#8E9A97'),
+      iconUser: this.ic('user', 17, '#8E9A97'),
+      iconBox: this.ic('box', 19, '#01787B', 1.7),
+      iconBoxSm: this.ic('box', 17, '#8E9A97'),
+      iconMoney: this.ic('banknote', 19, '#EA7317', 1.7),
+      iconDownload: this.ic('download', 19, '#16A34A', 1.7),
+      iconUpload: this.ic('upload', 19, '#EA7317', 1.7),
+      iconAlert: this.ic('alertTriangle', 22, '#EA7317', 1.7),
+      iconPlus: React.createElement('span',{style:{display:'inline-flex',marginRight:2}}, this.ic('plus',16,'#fff',2.2)),
+      iconEdit: this.ic('edit', 15, '#5B6866'),
+      iconTrash: this.ic('trash', 15, '#DC2626'),
+      iconCheckSm: this.ic('checkCircle', 17, '#fff', 2),
+      iconXSm: this.ic('xCircle', 14, '#DC2626', 2),
+
+      pwInputType1: s.showPw1 ? 'text' : 'password',
+      pwInputType2: s.showPw2 ? 'text' : 'password',
+      pwInputType3: s.showPw3 ? 'text' : 'password',
+      iconPwEye1: this.ic(s.showPw1 ? 'eyeOff' : 'eye', 17, '#8E9A97'),
+      iconPwEye2: this.ic(s.showPw2 ? 'eyeOff' : 'eye', 17, '#8E9A97'),
+      iconPwEye3: this.ic(s.showPw3 ? 'eyeOff' : 'eye', 17, '#8E9A97'),
+      togglePw1: () => this.setState(st => ({showPw1: !st.showPw1})),
+      togglePw2: () => this.setState(st => ({showPw2: !st.showPw2})),
+      togglePw3: () => this.setState(st => ({showPw3: !st.showPw3})),
+
+      iconTheme: this.ic(s.dark ? 'sun' : 'moon', 17, '#5B6866', 1.7),
+      toggleDark: () => this.setState(st => ({dark: !st.dark})),
+
+      goLogin: () => this.setState({page:'login'}),
+      goRegister: () => this.setState({page:'register'}),
+      goForgot: () => this.setState({page:'forgot'}),
+      goOverview: () => this.setState({page:'overview'}),
+      goProducts: () => this.setState({page:'products'}),
+      goLowStock: () => this.setState({page:'low-stock'}),
+      goStockIn: () => this.setState({page:'stock-in'}),
+      sendReset: () => this.setState({forgotSent:true}),
+
+      navMain: mapNav(navDef),
+      navOther: mapNav(otherDef),
+
+      todayLabel: 'วันศุกร์ที่ 10 กรกฎาคม 2569 · อัปเดตล่าสุด 23:36 น.',
+      totalProducts,
+      totalValueFmt: this.fmt(totalValue),
+      lowCount: lowStockItems.length,
+      outCount: outItems.length,
+      products,
+      lowStockItems: lowStockAll,
+      recentTx,
+      weekDays,
+      twoWeekDays,
+      users: this.USERS,
+
+      inSku: s.inSku, inQty: s.inQty,
+      inCurrentQty: inProduct.qty, inUnit: inProduct.unit,
+      inAfterQty: inProduct.qty + Number(s.inQty||0),
+      onSelectIn: (e) => this.setState({inSku: e.target.value}),
+      onQtyIn: (e) => this.setState({inQty: e.target.value}),
+      onNoteIn: (e) => this.setState({inNote: e.target.value}),
+      confirmIn: () => this.setState({inToast: 'บันทึกรับเข้าเรียบร้อย ✓'}),
+      inToast: s.inToast,
+
+      outSku: s.outSku, outQty: s.outQty,
+      outCurrentQty: outProduct.qty, outUnit: outProduct.unit,
+      outAfterQty: outInsufficient ? outProduct.qty : outProduct.qty - Number(s.outQty||0),
+      outAfterColor: outInsufficient ? '#DC2626' : '#01787B',
+      outInsufficient,
+      outErrBorder: outInsufficient ? '#DC2626' : '#E6E2D8',
+      outBtnBg: outInsufficient ? '#E6A98C' : '#01787B',
+      onSelectOut: (e) => this.setState({outSku: e.target.value}),
+      onQtyOut: (e) => this.setState({outQty: e.target.value}),
+      onNoteOut: (e) => this.setState({outNote: e.target.value}),
+      confirmOut: () => { if(!outInsufficient) this.setState({outToast: 'บันทึกเบิกจ่ายเรียบร้อย ✓'}); },
+      outToast: s.outToast,
+    };
+  }
+}
+</script>
+</body>
+</html>
