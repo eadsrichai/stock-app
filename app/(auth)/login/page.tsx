@@ -25,7 +25,7 @@ export default function LoginPage() {
     const { error } = await signIn.email({ email, password })
 
     if (error) {
-      setError("อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง")
+      setError("อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้งsssss")
       setIsPending(false)
       return
     }
